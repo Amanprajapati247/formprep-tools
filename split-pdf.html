@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Split, Extract, Reorder &amp; Rotate PDF Pages | FormPrep Tools</title>
+  <meta name="description" content="Extract specific PDF page ranges, delete unwanted pages, rotate sideways scans by 90 degrees, or split every page into separate PDFs inside your browser." />
+  <link rel="canonical" href="https://fomrprep.xyz/split-pdf.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Split, Extract, Reorder &amp; Rotate PDF Pages | FormPrep Tools" />
+  <meta property="og:description" content="Extract specific PDF page ranges, delete unwanted pages, rotate sideways scans by 90 degrees, or split every page into separate PDFs inside your browser." />
+  <meta property="og:url" content="https://fomrprep.xyz/split-pdf.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I extract only pages 1 to 3 and page 5 from a PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload your PDF, type 1-3, 5 into the Page Range box, click Apply Range, and then click Download Edited PDF."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I save every page of a PDF as its own separate PDF file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click Split Each Page (.zip) to bundle each included page as an individual PDF inside one downloadable ZIP archive."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Photo &amp; Signature</a>
+        <a href="pdf-tools.html" aria-current="page">PDF Tools</a>
+        <a href="image-to-pdf.html">Images to PDF</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Extract &bull; Reorder &bull; Rotate &bull; Split to ZIP</span>
+      <h1>Split, Reorder &amp; Rotate PDF Pages</h1>
+      <p>Remove unwanted pages, fix sideways scans, extract exact page ranges, or burst a multi-page PDF into separate single-page PDFs.</p>
+    </section>
+
+    <section class="tool-card" aria-label="Split and Organize PDF Tool">
+      <div class="dropzone" id="split-dropzone" tabindex="0" role="button" aria-label="Select PDF to split or organize">
+        <input type="file" id="split-input" accept="application/pdf,.pdf" />
+        <div class="dropzone-title">Click to choose a PDF file or drop it here</div>
+        <div class="dropzone-sub">Runs 100% locally &mdash; inspect, rotate, reorder, or extract pages</div>
+      </div>
+
+      <div class="controls-stack">
+        <div class="field-row" style="align-items: end;">
+          <div class="field">
+            <label for="split-range">Quick Page Range Selection (Optional)</label>
+            <input type="text" id="split-range" placeholder="e.g. 1-3, 5 (leave blank for all)" />
+          </div>
+          <div class="btn-row">
+            <button type="button" id="split-apply-range" class="btn btn-outline" disabled>Apply Range</button>
+            <button type="button" id="split-rotate-all" class="btn btn-outline" disabled>Rotate All +90&deg;</button>
+            <button type="button" id="split-reset-pages" class="btn btn-outline" disabled>Reset All</button>
+          </div>
+        </div>
+
+        <div class="stats-box">
+          <div class="stat-line">
+            <span class="stat-label">Loaded PDF</span>
+            <span class="stat-value" id="split-stat-file">&mdash;</span>
+          </div>
+          <div class="stat-line">
+            <span class="stat-label">Pages kept</span>
+            <span class="stat-value" id="split-stat-selected">&mdash;</span>
+          </div>
+          <div class="stat-line">
+            <span class="stat-label">Last export</span>
+            <span class="stat-value" id="split-stat-output">&mdash;</span>
+          </div>
+        </div>
+
+        <div id="split-status" class="status-banner status-ok" hidden></div>
+
+        <div class="btn-row">
+          <button type="button" id="split-export-merged" class="btn btn-primary" disabled>Download Edited PDF</button>
+          <button type="button" id="split-export-zip" class="btn btn-success" disabled>Split Each Page (.zip)</button>
+        </div>
+
+        <div id="split-page-grid" class="page-cards-grid" aria-label="Page controls"></div>
+      </div>
+    </section>
+
+    <article class="editorial-section">
+      <h2>Organizing Multi-Page PDFs Without Desktop Software</h2>
+      <p>Often you download a 12-page form packet or combined transcript PDF when an online portal only wants pages 2 and 3&mdash;or one scanned page landed upside down. This tool lets you adjust individual pages directly in your browser:</p>
+      <ul>
+        <li><strong>Extract specific ranges:</strong> Type <code>2-4</code> or <code>1, 4, 3</code> to keep only selected pages in your exact order.</li>
+        <li><strong>Fix sideways pages:</strong> Click <strong>Rotate +90&deg;</strong> on any individual page card without rotating the rest of the file.</li>
+        <li><strong>Burst into separate files:</strong> Use <strong>Split Each Page (.zip)</strong> when a portal requires separate uploads for Semester 1, Semester 2, and Semester 3 certificates.</li>
+      </ul>
+    </article>
+
+    <section class="editorial-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does rotating a page affect text clarity?</summary>
+          <p>No. Rotation updates the PDF page dictionary&rsquo;s <code>/Rotate</code> angle metadata directly, keeping text and images untouched.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens to removed pages?</summary>
+          <p>Excluded pages and any unreferenced objects attached only to them are stripped from the exported PDF automatically, often making the file smaller as well.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/split-pdf-app.js"></script>
+</body>
+</html>

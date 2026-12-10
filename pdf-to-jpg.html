@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF to JPG Extractor (Browser-Only) | FormPrep Tools</title>
+  <meta name="description" content="Extract scanned pages and embedded photos from PDF documents as JPG or PNG images, or download everything as a ZIP archive locally." />
+  <link rel="canonical" href="https://fomrprep.xyz/pdf-to-jpg.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PDF to JPG Extractor (Browser-Only) | FormPrep Tools" />
+  <meta property="og:description" content="Extract scanned pages and embedded photos from PDF documents as JPG or PNG images, or download everything as a ZIP archive locally." />
+  <meta property="og:url" content="https://fomrprep.xyz/pdf-to-jpg.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which PDFs work best with PDF to JPG Extractor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Scanned PDFs, photo PDFs, and image-based certificates work directly because each embedded JPEG or RGB/Gray image stream is extracted at native pixel resolution."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Photo &amp; Signature</a>
+        <a href="pdf-tools.html" aria-current="page">PDF Tools</a>
+        <a href="image-to-pdf.html">Images to PDF</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Native Resolution &bull; ZIP Download</span>
+      <h1>PDF to JPG Image Extractor</h1>
+      <p>Pull embedded photos and scanned document pages out of any image-based PDF as individual JPG or PNG files inside your browser.</p>
+    </section>
+
+    <section class="tool-card" aria-label="PDF to JPG Tool">
+      <div class="dropzone" id="p2j-dropzone" tabindex="0" role="button" aria-label="Select PDF to extract images">
+        <input type="file" id="p2j-input" accept="application/pdf,.pdf" />
+        <div class="dropzone-title">Click to choose a PDF file or drop it here</div>
+        <div class="dropzone-sub">Extracts embedded JPEG and bitmap scans locally with zero server uploads</div>
+      </div>
+
+      <div class="controls-stack">
+        <div class="field-row" style="align-items: end;">
+          <div class="field">
+            <label for="p2j-format">Output Image Format</label>
+            <select id="p2j-format">
+              <option value="image/jpeg">JPG / JPEG (Fast &amp; Compact)</option>
+              <option value="image/png">PNG (Lossless)</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="p2j-run-btn" class="btn btn-primary" disabled>Extract Images</button>
+            <button type="button" id="p2j-zip-btn" class="btn btn-success" disabled>Download All (.zip)</button>
+          </div>
+        </div>
+
+        <div class="stats-box">
+          <div class="stat-line">
+            <span class="stat-label">Loaded PDF</span>
+            <span class="stat-value" id="p2j-stat-input">&mdash;</span>
+          </div>
+          <div class="stat-line">
+            <span class="stat-label">Images detected</span>
+            <span class="stat-value" id="p2j-stat-count">&mdash;</span>
+          </div>
+        </div>
+
+        <div id="p2j-status" class="status-banner status-ok" hidden></div>
+
+        <div id="p2j-grid" class="extracted-grid" aria-label="Extracted images"></div>
+      </div>
+    </section>
+
+    <article class="editorial-section">
+      <h2>When to Extract Images From a PDF</h2>
+      <p>Sometimes you only have a scanned certificate or passport photo saved inside a PDF file, while an application form specifically requires a <code>.jpg</code> upload under 50 KB or 100 KB. Extracting the original embedded image preserves its sharpest resolution&mdash;and you can then resize it cleanly to exact dimensions using our <a href="index.html">Photo &amp; Signature Resizer</a>.</p>
+      <p><strong>Note on pure-text PDFs:</strong> If a PDF was exported directly from a word processor without embedded photos or scanned pages, there are no raster image streams inside to extract; in that case, open the PDF in your browser and print or screenshot the required page.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/pdf-to-jpg-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compress PDF to Exact KB Limit Online (Browser-Only) | FormPrep Tools</title>
+  <meta name="description" content="Shrink large scanned PDF files under 200 KB, 300 KB, or 500 KB while preserving vector text cleanly inside your browser." />
+  <link rel="canonical" href="https://fomrprep.xyz/compress-pdf.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Compress PDF to Exact KB Limit Online (Browser-Only) | FormPrep Tools" />
+  <meta property="og:description" content="Shrink large scanned PDF files under 200 KB, 300 KB, or 500 KB while preserving vector text cleanly inside your browser." />
+  <meta property="og:url" content="https://fomrprep.xyz/compress-pdf.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does browser PDF compression reduce file size?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It optimizes embedded scanned JPEG and bitmap images to fit inside your target KB budget, compresses uncompressed PDF streams with FlateDecode, and removes unused objects while preserving vector text."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did a text-only PDF barely shrink?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pure digital text PDFs are already tightly compressed (often 20-80 KB). Most oversized PDFs (1 MB to 20 MB) contain large smartphone scans or high-DPI images, which shrink dramatically."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Photo &amp; Signature</a>
+        <a href="pdf-tools.html" aria-current="page">PDF Tools</a>
+        <a href="image-to-pdf.html">Images to PDF</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Target-KB Compression &bull; Keeps Vector Text Sharp</span>
+      <h1>Compress PDF to Target KB</h1>
+      <p>Shrink oversized scanned PDFs and document bundles to meet strict portal caps like 200 KB, 300 KB, or 500 KB without uploading private records.</p>
+    </section>
+
+    <section class="tool-card" aria-label="Compress PDF Tool">
+      <div class="tool-grid">
+        <div>
+          <div class="dropzone" id="comp-dropzone" tabindex="0" role="button" aria-label="Select a PDF file to compress">
+            <input type="file" id="comp-input" accept="application/pdf,.pdf" />
+            <div class="dropzone-title">Click to choose a PDF file or drop it here</div>
+            <div class="dropzone-sub">Optimizes embedded scans and compresses PDF streams locally</div>
+          </div>
+
+          <div class="controls-stack">
+            <div class="field-row">
+              <div class="field">
+                <label for="comp-target-kb">Target Max PDF Size (KB)</label>
+                <input type="number" id="comp-target-kb" min="20" max="20000" value="250" />
+              </div>
+              <div class="field">
+                <label for="comp-max-edge">Max Scan Image Clarity</label>
+                <select id="comp-max-edge">
+                  <option value="1650">Balanced (Up to 1650 px)</option>
+                  <option value="2200">High Text Detail (2200 px)</option>
+                  <option value="1240">Compact (1240 px)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="comp-run-btn" class="btn btn-primary" disabled>Compress PDF</button>
+              <button type="button" id="comp-download-btn" class="btn btn-success" disabled>Download Compressed PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview-panel" aria-live="polite">
+          <h2 style="margin: 0; font-size: 1.08rem;">Compression Summary</h2>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+            Embedded scanned images are automatically budgeted across pages to aim under your Target Max KB.
+          </p>
+
+          <div class="stats-box">
+            <div class="stat-line">
+              <span class="stat-label">Original PDF size</span>
+              <span class="stat-value" id="comp-stat-original">&mdash;</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">Pages &amp; scans found</span>
+              <span class="stat-value" id="comp-stat-pages">&mdash;</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">Compressed output</span>
+              <span class="stat-value" id="comp-stat-output">&mdash;</span>
+            </div>
+          </div>
+
+          <div id="comp-status" class="status-banner status-ok" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <article class="editorial-section">
+      <h2>How Smart Browser PDF Compression Works</h2>
+      <p>Many PDF compressors flatten entire text documents into blurry pictures just to make the file smaller. FormPrep Tools preserves native text and vector paths intact while focusing compression where bloat actually lives:</p>
+      <ol>
+        <li><strong>Image stream budgeting:</strong> Scans and camera photos inside your PDF are resized cleanly to document-appropriate dimensions (1240&ndash;2200 px) and binary-searched for the sharpest JPEG quality that fits your byte cap.</li>
+        <li><strong>Stream compression &amp; cleanup:</strong> Uncompressed content streams are deflated with standard <code>/FlateDecode</code> and redundant/orphan PDF objects are dropped automatically.</li>
+      </ol>
+      <p>Creating a brand-new PDF from smartphone photos? You can also jump directly to <a href="image-to-pdf.html">Images to Target-KB PDF</a> or read our <a href="guide-pdf-compression.html">PDF Compression Guide</a>.</p>
+    </article>
+
+    <section class="editorial-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why might a 6-page scanned PDF stay slightly above 150 KB?</summary>
+          <p>Each page needs enough kilobytes to keep printed serial numbers and text readable. With 6 dense pages, setting 300&ndash;500 KB gives much cleaner legibility than forcing 25 KB per page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are password-protected PDFs supported?</summary>
+          <p>No. Encrypted PDFs must be unlocked first before any client-side browser tool can inspect or optimize their internal image streams.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/compress-pdf-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Watermark &amp; Page Numbers to PDF | FormPrep Tools</title>
+  <meta name="description" content="Stamp diagonal text watermarks and clean footer page numbers onto every page of a PDF file locally in your browser." />
+  <link rel="canonical" href="https://fomrprep.xyz/watermark-pdf.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Add Watermark &amp; Page Numbers to PDF | FormPrep Tools" />
+  <meta property="og:description" content="Stamp diagonal text watermarks and clean footer page numbers onto every page of a PDF file locally in your browser." />
+  <meta property="og:url" content="https://fomrprep.xyz/watermark-pdf.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does adding a watermark make existing PDF text unsearchable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Both the watermark and page numbers are added as lightweight PDF vector text overlays using the built-in Helvetica font, so existing document text stays selectable and crisp."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Photo &amp; Signature</a>
+        <a href="pdf-tools.html" aria-current="page">PDF Tools</a>
+        <a href="image-to-pdf.html">Images to PDF</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Vector Text Overlay &bull; Zero Uploads</span>
+      <h1>Add Watermark &amp; Page Numbers to PDF</h1>
+      <p>Stamp purpose labels like &ldquo;FOR KYC ONLY&rdquo; or &ldquo;CONFIDENTIAL&rdquo; across ID copies, or add clean bottom page numbering to multi-page packets.</p>
+    </section>
+
+    <section class="tool-card" aria-label="Watermark and Page Numbers Tool">
+      <div class="tool-grid">
+        <div>
+          <div class="dropzone" id="wm-dropzone" tabindex="0" role="button" aria-label="Select PDF to watermark or number">
+            <input type="file" id="wm-input" accept="application/pdf,.pdf" />
+            <div class="dropzone-title">Click to choose a PDF file or drop it here</div>
+            <div class="dropzone-sub">Adds clean diagonal watermark and/or page numbers locally</div>
+          </div>
+
+          <div class="controls-stack">
+            <div class="field">
+              <label for="wm-text">Diagonal Watermark Text (Optional)</label>
+              <input type="text" id="wm-text" placeholder="e.g. FOR VERIFICATION ONLY" maxlength="60" />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="wm-opacity">Watermark Opacity</label>
+                <select id="wm-opacity">
+                  <option value="0.18">Light (18%)</option>
+                  <option value="0.28" selected>Balanced (28%)</option>
+                  <option value="0.45">Strong (45%)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wm-size">Watermark Font Size (pt)</label>
+                <input type="number" id="wm-size" min="16" max="88" value="42" />
+              </div>
+            </div>
+
+            <div class="sub-panel">
+              <label class="checkbox-line">
+                <input type="checkbox" id="wm-num-toggle" checked />
+                <span>Add Footer Page Numbers</span>
+              </label>
+              <div class="field-row">
+                <div class="field">
+                  <label for="wm-num-format">Number Format</label>
+                  <select id="wm-num-format">
+                    <option value="long">Page 1 of N</option>
+                    <option value="short">1 / N</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="wm-num-pos">Position</label>
+                  <select id="wm-num-pos">
+                    <option value="bottom-center">Bottom Center</option>
+                    <option value="bottom-right">Bottom Right</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="wm-apply-btn" class="btn btn-primary" disabled>Apply to PDF</button>
+              <button type="button" id="wm-download-btn" class="btn btn-success" disabled>Download Stamped PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview-panel" aria-live="polite">
+          <h2 style="margin: 0; font-size: 1.08rem;">Stamp Summary</h2>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+            Adding a purpose watermark helps prevent misuse when sharing digital ID cards or proof of address.
+          </p>
+
+          <div class="stats-box">
+            <div class="stat-line">
+              <span class="stat-label">Source PDF</span>
+              <span class="stat-value" id="wm-stat-input">&mdash;</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">Stamped output</span>
+              <span class="stat-value" id="wm-stat-output">&mdash;</span>
+            </div>
+          </div>
+
+          <div id="wm-status" class="status-banner status-ok" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <article class="editorial-section">
+      <h2>Why Watermark Shared Identity Documents?</h2>
+      <p>When submitting copies of ID cards, rental agreements, or financial records for KYC, onboarding, or rental verification, stamping a semi-transparent diagonal note (such as <em>&ldquo;FOR RENTAL APPLICATION &mdash; DEC 2026&rdquo;</em>) makes clear why the copy was issued while keeping every key number underneath easy to read.</p>
+      <p>Combined multi-page PDFs built with <a href="merge-pdf.html">Merge PDF</a> also benefit from clean footer page numbering so reviewers can confirm no pages are missing.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/watermark-pdf-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Online Portals Check Photo KB, Signatures &amp; DPI | FormPrep Tools</title>
+  <meta name="description" content="Complete guide to solving photo dimension mismatches, minimum and maximum KB upload errors, and signature framing issues on online forms." />
+  <link rel="canonical" href="https://fomrprep.xyz/guide-photo-kb-rules.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="How Online Portals Check Photo KB, Signatures &amp; DPI | FormPrep Tools" />
+  <meta property="og:description" content="Complete guide to solving photo dimension mismatches, minimum and maximum KB upload errors, and signature framing issues on online forms." />
+  <meta property="og:url" content="https://fomrprep.xyz/guide-photo-kb-rules.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Photo &amp; Signature</a>
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="image-to-pdf.html">Images to PDF</a>
+        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Upload Troubleshooting Guide</span>
+      <h1>How Online Portals Check Photo KB, Signatures &amp; DPI</h1>
+      <p>A practical breakdown of the most common upload rejection messages and the exact fix for each one.</p>
+    </section>
+
+    <article class="editorial-section">
+      <h2>1. Dimension Checks vs. Aspect Ratio Checks</h2>
+      <p>Web forms validate uploaded images in two different ways. Some portals verify <strong>exact pixel width and height</strong> (for example, <code>200 &times; 230 px</code>), rejecting any image off by even 5 pixels. Other portals check <strong>aspect ratio</strong> (such as <code>3.5 : 4.5</code>) alongside a minimum resolution.</p>
+      <p>When a notification lists physical measurements in centimeters or inches alongside DPI, convert them into pixels first:</p>
+      <div class="formula-box">
+        Width (px) = (Width in cm &divide; 2.54) &times; DPI<br />
+        Height (px) = (Height in cm &divide; 2.54) &times; DPI
+      </div>
+      <p>Notice that the browser image format itself does not enforce physical print DPI during web uploads&mdash;portals check the resulting <strong>pixel dimensions</strong> (width &times; height).</p>
+
+      <h2>2. Solving &ldquo;File Size Must Be Between X KB and Y KB&rdquo;</h2>
+      <p>Both ends of a KB range cause headaches:</p>
+      <ul>
+        <li><strong>File too large:</strong> Almost always happens when keeping high dimensions (e.g., 3000 &times; 4000 px) or saving as lossless PNG. Resize to the target pixel dimensions first, then save as JPG.</li>
+        <li><strong>File too small (common with signatures):</strong> A crisp black-ink signature on pure white paper compresses extremely tightly, sometimes dropping to 6 KB when a portal demands 10 KB&ndash;20 KB. Slightly increasing output dimensions (such as 220 &times; 90 px instead of 140 &times; 60 px) raises the JPEG byte size naturally without any fake bloat.</li>
+      </ul>
+
+      <h2>3. Getting Clean Signature Captures on a Phone</h2>
+      <ol>
+        <li>Sign with dark black or blue ink on clean, unruled white paper.</li>
+        <li>Photograph the paper directly from above near a bright window so your phone does not cast a shadow across the sheet.</li>
+        <li>Crop tightly around the signature before using the <a href="index.html">Photo &amp; Signature Resizer</a> with <strong>Fit Inside on White Canvas</strong> selected.</li>
+      </ol>
+
+      <h2>4. Double-Extension &amp; Filename Pitfalls</h2>
+      <p>Many older portals reject filenames containing spaces, symbols, or multiple dots (such as <code>my.photo (1).jpeg</code>). After resizing, keep filenames short and clean using letters, numbers, or hyphens&mdash;such as <code>passport-photo.jpg</code> and <code>signature.jpg</code>.</p>
+
+      <div class="btn-row" style="margin-top: 20px;">
+        <a class="btn btn-primary" href="index.html">Open Photo &amp; Signature Resizer</a>
+        <a class="btn btn-outline" href="guides.html">Back to All Guides</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>

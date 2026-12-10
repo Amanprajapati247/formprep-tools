@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Merge PDF Files Online in Your Browser | FormPrep Tools</title>
+  <meta name="description" content="Combine multiple PDF documents in any order, choose optional page ranges per file, and download one clean merged PDF with zero server uploads." />
+  <link rel="canonical" href="https://fomrprep.xyz/merge-pdf.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Merge PDF Files Online in Your Browser | FormPrep Tools" />
+  <meta property="og:description" content="Combine multiple PDF documents in any order, choose optional page ranges per file, and download one clean merged PDF with zero server uploads." />
+  <meta property="og:url" content="https://fomrprep.xyz/merge-pdf.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I merge only specific pages from each PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Each queued PDF has an optional page range box where you can enter ranges like 1-3, 5 before merging."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my PDFs uploaded to a server when merging?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Merging runs locally inside your browser using JavaScript so private certificates and contracts remain on your device."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Photo &amp; Signature</a>
+        <a href="pdf-tools.html" aria-current="page">PDF Tools</a>
+        <a href="image-to-pdf.html">Images to PDF</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">100% Client-Side &bull; Preserves Original Quality</span>
+      <h1>Merge PDF Files</h1>
+      <p>Combine certificates, marksheets, resumes, and supporting documents into one clean PDF in your chosen order.</p>
+    </section>
+
+    <section class="tool-card" aria-label="Merge PDF Tool">
+      <div class="tool-grid">
+        <div>
+          <div class="dropzone" id="merge-dropzone" tabindex="0" role="button" aria-label="Select PDF files to merge">
+            <input type="file" id="merge-input" accept="application/pdf,.pdf" multiple />
+            <div class="dropzone-title">Select or drop PDF files to merge</div>
+            <div class="dropzone-sub">Add 2 or more PDFs &mdash; reorder files or pick page ranges below</div>
+          </div>
+
+          <ul id="merge-queue" class="file-queue" aria-label="Queued PDF files"></ul>
+
+          <div class="btn-row" style="margin-top: 16px;">
+            <button type="button" id="merge-build-btn" class="btn btn-primary" disabled>Merge PDFs</button>
+            <button type="button" id="merge-download-btn" class="btn btn-success" disabled>Download Merged PDF</button>
+            <button type="button" id="merge-clear-btn" class="btn btn-outline" disabled>Clear List</button>
+          </div>
+        </div>
+
+        <aside class="preview-panel" aria-live="polite">
+          <h2 style="margin: 0; font-size: 1.08rem;">Merge Summary</h2>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+            Text, fonts, vector graphics, and scanned images are copied cleanly without re-encoding loss.
+          </p>
+
+          <div class="stats-box">
+            <div class="stat-line">
+              <span class="stat-label">PDF files queued</span>
+              <span class="stat-value" id="merge-stat-files">0</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">Total source pages</span>
+              <span class="stat-value" id="merge-stat-pages">0</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">Merged output</span>
+              <span class="stat-value" id="merge-stat-output">&mdash;</span>
+            </div>
+          </div>
+
+          <div id="merge-status" class="status-banner status-ok" hidden></div>
+
+          <div class="sub-panel">
+            <strong style="font-size: 0.9rem;">Need a smaller file afterward?</strong>
+            <span style="font-size: 0.86rem; color: var(--text-muted);">
+              Run the merged document through <a href="compress-pdf.html">Compress PDF to Target KB</a> if your upload portal enforces a strict byte cap.
+            </span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <article class="editorial-section">
+      <h2>How to Combine Multiple PDFs Cleanly for Online Applications</h2>
+      <p>Job applications, scholarship portals, and visa checklists often provide only a single upload slot for &ldquo;Educational Certificates&rdquo; or &ldquo;Supporting Documents.&rdquo; Using our browser-side merger lets you combine separate files&mdash;such as your cover letter, resume, and degree certificate&mdash;into one ordered document without uploading confidential PDFs to third-party servers.</p>
+      <h3>Tips for Clean Merged PDFs</h3>
+      <ul>
+        <li><strong>Include only the pages you need:</strong> Use the optional page range input next to any file (e.g., <code>1-2</code>) to skip blank or instruction pages before merging.</li>
+        <li><strong>Check page orientation:</strong> If one scanned certificate came out sideways, open <a href="split-pdf.html">Split, Reorder &amp; Rotate PDF</a> first or after merging to fix rotation by 90&deg;.</li>
+        <li><strong>Verify password protection:</strong> Encrypted or password-locked bank statements must be unlocked before any browser-only tool can read their pages.</li>
+      </ul>
+    </article>
+
+    <section class="editorial-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does merging reduce text or scan sharpness?</summary>
+          <p>No. Merging copies the original page objects, vector fonts, and embedded images directly into the combined PDF without re-rasterizing them.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I change the file order before downloading?</summary>
+          <p>Yes. Use the <strong>Up</strong> and <strong>Down</strong> buttons beside each file, then click <strong>Merge PDFs</strong>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/merge-pdf-app.js"></script>
+</body>
+</html>

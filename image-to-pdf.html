@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Images to Target-KB PDF Converter (Browser-Only) | FormPrep Tools</title>
+  <meta name="description" content="Merge JPG or PNG document scans into one clean A4 PDF compressed under your chosen KB or MB limit. 100% browser-side with zero uploads." />
+  <link rel="canonical" href="https://fomrprep.xyz/image-to-pdf.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Images to Target-KB PDF Converter (Browser-Only) | FormPrep Tools" />
+  <meta property="og:description" content="Merge JPG or PNG document scans into one clean A4 PDF compressed under your chosen KB or MB limit. 100% browser-side with zero uploads." />
+  <meta property="og:url" content="https://fomrprep.xyz/image-to-pdf.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the PDF size limit setting work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You enter a maximum PDF size in KB (such as 200 KB or 500 KB). The tool divides the available byte budget across your selected pages, compresses each page image cleanly, and builds a standard PDF inside your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I combine front and back sides of an ID card into one PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Add both photos, arrange them with the Up and Down buttons, pick your target KB limit, and click Create Compact PDF."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my PDF private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Certificates, IDs, and transcripts are processed strictly inside your local browser memory and never sent to any remote server."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Photo &amp; Signature</a>
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="image-to-pdf.html" aria-current="page">Images to PDF</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Zero Server Upload &bull; Target KB Budget</span>
+      <h1>Images to Target-KB PDF Converter</h1>
+      <p>Combine certificates, marksheets, or ID card photos into one clean PDF guaranteed to aim under strict portal size limits like 200 KB, 300 KB, or 1 MB.</p>
+    </section>
+
+    <section class="tool-card" aria-label="Images to PDF Tool">
+      <div class="tool-grid">
+        <div>
+          <div class="dropzone" id="pdf-dropzone" tabindex="0" role="button" aria-label="Select multiple images for PDF">
+            <input type="file" id="pdf-input" accept="image/jpeg,image/png,image/webp,image/bmp" multiple />
+            <div class="dropzone-title">Add document images (1 or more)</div>
+            <div class="dropzone-sub">Select multiple JPG/PNG/WebP pages &mdash; reorder anytime below</div>
+          </div>
+
+          <ul id="pdf-queue" class="file-queue" aria-label="Selected pages"></ul>
+
+          <div class="controls-stack">
+            <div class="field-row-3">
+              <div class="field">
+                <label for="pdf-max-kb">Max PDF Size (KB)</label>
+                <input type="number" id="pdf-max-kb" min="20" max="20000" value="250" />
+              </div>
+              <div class="field">
+                <label for="pdf-page-mode">Page Layout</label>
+                <select id="pdf-page-mode">
+                  <option value="a4-auto">A4 Auto-Orient (Recommended)</option>
+                  <option value="a4-portrait">A4 Portrait Only</option>
+                  <option value="fit-image">Exact Image Aspect (No Margins)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pdf-resolution">Max Scan Clarity</label>
+                <select id="pdf-resolution">
+                  <option value="1650">Balanced (Up to 1650 px)</option>
+                  <option value="2200">High Text Sharpness (2200 px)</option>
+                  <option value="1240">Compact Fast (1240 px)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="pdf-build-btn" class="btn btn-primary" disabled>Create Compact PDF</button>
+              <button type="button" id="pdf-download-btn" class="btn btn-success" disabled>Download PDF</button>
+              <button type="button" id="pdf-clear-btn" class="btn btn-outline" disabled>Clear Pages</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview-panel" aria-live="polite">
+          <h2 style="margin: 0; font-size: 1.08rem;">PDF Summary</h2>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+            Each page stays readable while keeping the combined PDF strictly within your target size budget.
+          </p>
+
+          <div class="stats-box">
+            <div class="stat-line">
+              <span class="stat-label">Pages queued</span>
+              <span class="stat-value" id="pdf-stat-pages">0</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">Total raw image size</span>
+              <span class="stat-value" id="pdf-stat-input">&mdash;</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">Generated PDF size</span>
+              <span class="stat-value" id="pdf-stat-output">&mdash;</span>
+            </div>
+          </div>
+
+          <div id="pdf-status" class="status-banner status-ok" hidden></div>
+
+          <div class="sub-panel">
+            <strong style="font-size: 0.92rem;">Quick Size Reference</strong>
+            <span style="font-size: 0.86rem; color: var(--text-muted);">
+              1 MB = 1,024 KB &bull; 500 KB works well for 2&ndash;4 legible pages &bull; 200 KB works best for 1&ndash;2 clean pages.
+            </span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <article class="editorial-section">
+      <h2>How to Make a Multi-Page Document PDF Stay Readable Under Strict KB Limits</h2>
+      <p>Many scholarship, visa, banking, and employment portals ask you to upload multiple supporting records&mdash;for example, front and back photos of an ID card or three pages of academic transcripts&mdash;inside a <strong>single PDF under 200 KB to 500 KB</strong>. If you take smartphone photos directly and convert them with a basic app, the resulting PDF often exceeds 5 MB.</p>
+
+      <h3>Budgeting KB Per Page</h3>
+      <p>The clarity of a scanned PDF depends directly on how many kilobytes each page gets. A simple formula helps you pick realistic settings before uploading:</p>
+      <div class="formula-box">
+        Per-Page Budget &approx; (Target PDF KB &minus; 2 KB structure overhead) &divide; Number of Pages
+      </div>
+      <ul>
+        <li><strong>80&ndash;150 KB per page:</strong> Ideal for dense certificates, transcripts, and small-print forms.</li>
+        <li><strong>40&ndash;75 KB per page:</strong> Cleanly readable for well-lit, cropped ID cards and single-page letters.</li>
+        <li><strong>Below 30 KB per page:</strong> Possible for emergency uploads, though fine text becomes soft&mdash;crop away table/desk background before adding images!</li>
+      </ul>
+
+      <h3>Tips for Crisp Scans Before Converting</h3>
+      <ol>
+        <li><strong>Shoot in even daylight:</strong> Shadows across paper add noisy gradients that waste kilobytes during JPEG compression.</li>
+        <li><strong>Crop tightly around the document:</strong> Removing wooden tables or bedsheets around your certificate lets every pixel carry actual text instead of wasted background.</li>
+        <li><strong>Use A4 Auto-Orient:</strong> Landscape ID cards automatically sit nicely across landscape A4 pages, while tall marksheets stay in portrait orientation.</li>
+      </ol>
+      <p>For a detailed walkthrough on handling multi-page uploads and portal errors, see our <a href="guide-pdf-compression.html">PDF Size Reduction &amp; Document Prep Guide</a>.</p>
+    </article>
+
+    <section class="editorial-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does this tool keep my ID cards and certificates private?</summary>
+          <p>Yes. The PDF binary is assembled directly in JavaScript inside your browser tab. No document image is transmitted over the internet.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is 1 MB equal to 1024 KB here?</summary>
+          <p>Most upload portals and Windows file managers measure KB in binary kibibytes (1,024 bytes). If a portal enforces 500,000 bytes (500 decimal KB), type <strong>480</strong> into Max PDF Size (KB) to pass both checks safely.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I change the page order before downloading?</summary>
+          <p>Yes. Use the <strong>Up</strong> and <strong>Down</strong> buttons next to each queued image before clicking <strong>Create Compact PDF</strong>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="pdf-tools.html">PDF Tools</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/pdf-app.js"></script>
+</body>
+</html>
