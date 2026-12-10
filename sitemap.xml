@@ -5,59 +5,75 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/pdf-tools.html</loc>
+    <loc>https://fomrprep.xyz/pdf-tools</loc>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/merge-pdf.html</loc>
+    <loc>https://fomrprep.xyz/merge-pdf</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/split-pdf.html</loc>
+    <loc>https://fomrprep.xyz/split-pdf</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/compress-pdf.html</loc>
+    <loc>https://fomrprep.xyz/compress-pdf</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/image-to-pdf.html</loc>
+    <loc>https://fomrprep.xyz/image-to-pdf</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/pdf-to-jpg.html</loc>
+    <loc>https://fomrprep.xyz/pdf-to-jpg</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/watermark-pdf.html</loc>
+    <loc>https://fomrprep.xyz/watermark-pdf</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/guides.html</loc>
+    <loc>https://fomrprep.xyz/guides</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/guide-photo-kb-rules.html</loc>
+    <loc>https://fomrprep.xyz/guide-photo-kb-rules</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/guide-pdf-compression.html</loc>
+    <loc>https://fomrprep.xyz/guide-pdf-compression</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/about.html</loc>
+    <loc>https://fomrprep.xyz/guide-passport-photo-checklist</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fomrprep.xyz/guide-signature-10kb-20kb</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fomrprep.xyz/guide-id-card-single-pdf</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fomrprep.xyz/guide-watermark-kyc-safety</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fomrprep.xyz/about</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/contact.html</loc>
+    <loc>https://fomrprep.xyz/contact</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/privacy-policy.html</loc>
+    <loc>https://fomrprep.xyz/privacy-policy</loc>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://fomrprep.xyz/terms.html</loc>
+    <loc>https://fomrprep.xyz/terms</loc>
     <priority>0.4</priority>
   </url>
 </urlset>
