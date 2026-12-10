@@ -13,7 +13,7 @@ A zero-backend, browser-only website for preparing passport photos, signatures, 
 - `watermark-pdf.html` — Stamp diagonal text watermarks and footer page numbers onto PDFs.
 - `guides.html`, `guide-photo-kb-rules.html`, `guide-pdf-compression.html` — Supporting editorial guides for SEO and user help.
 - `about.html`, `contact.html`, `privacy-policy.html`, `terms.html` — Standard trust & legal pages.
-- `robots.txt` & `sitemap.xml` — Search indexing files.
+- `robots.txt`, `sitemap.xml`, & `ads.txt` — Search indexing and AdSense authorization files.
 
 ## Preview Locally
 Run a simple static server from this folder:
@@ -32,5 +32,5 @@ Then open `http://localhost:8080`.
    - Add `fomrprep.xyz` (and `www.fomrprep.xyz`) under Custom Domains in Cloudflare Pages / Netlify and update your domain nameservers or DNS records at your registrar.
 4. **Index in Google Search Console:**
    - Verify `fomrprep.xyz` in Google Search Console and submit `https://fomrprep.xyz/sitemap.xml`.
-5. **Grow real search traffic & expand guides:**
-   - Add more genuinely helpful portal-specific checklists/articles over time before applying to Google AdSense.
+5. **AdSense integration:**
+   - `ads.txt` and `<meta name="google-adsense-account">` / `adsbygoogle.js` (`ca-pub-1685735363455634`) are included across all pages for site verification and Auto ads once approved.
