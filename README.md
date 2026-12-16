@@ -4,6 +4,7 @@ A zero-backend, browser-only website for preparing passport photos, signatures, 
 
 ## Included Pages & Features
 - `index.html` — Exact KB Photo & Signature Resizer (presets, binary quality search, framing modes, optional Name & Date strip, guide + FAQ).
+- `photo-sheet.html` — Printable 4x6, 5x7 & A4 Passport Photo Sheet Maker (300 DPI, cut borders, JPG + PDF export).
 - `pdf-tools.html` — PDF Tools Directory Hub linking all browser PDF tools.
 - `merge-pdf.html` — Merge multiple PDFs in custom order with optional per-file page ranges.
 - `split-pdf.html` — Extract page ranges, delete/reorder pages, rotate pages 90°, or split every page into a ZIP.

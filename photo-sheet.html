@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Printable 4x6 &amp; A4 Passport Photo Sheet Maker | FormPrep Tools</title>
+  <meta name="description" content="Arrange multiple copies of your passport photo onto a print-ready 4x6 inch, 5x7 inch, or A4 sheet at 300 DPI with optional cut borders. Download as JPG or PDF." />
+  <link rel="canonical" href="https://fomrprep.xyz/photo-sheet" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Printable 4x6 &amp; A4 Passport Photo Sheet Maker | FormPrep Tools" />
+  <meta property="og:description" content="Arrange multiple copies of your passport photo onto a print-ready 4x6 inch, 5x7 inch, or A4 sheet at 300 DPI with optional cut borders. Download as JPG or PDF." />
+  <meta property="og:url" content="https://fomrprep.xyz/photo-sheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <meta name="google-adsense-account" content="ca-pub-1685735363455634" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1685735363455634" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many 3.5 x 4.5 cm passport photos fit on a 4x6 inch print sheet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 300 DPI on a 4x6 inch landscape sheet (1800 x 1200 px), up to 8 standard 3.5 x 4.5 cm passport photos (4 x 2 grid) fit cleanly with spacing and cut lines."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download the sheet as both JPG and PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Photo labs and pharmacies usually print 4x6 JPG files directly, while home printers or office copy shops often prefer a ready-to-print A4 or 4x6 PDF."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="/">Photo &amp; Signature</a>
+        <a href="/pdf-tools">PDF Tools</a>
+        <a href="/image-to-pdf">Images to PDF</a>
+        <a href="/guides">Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">300 DPI Print Ready &bull; Zero Server Uploads</span>
+      <h1>Passport Photo Print Sheet Maker (4&times;6 &amp; A4)</h1>
+      <p>Tile multiple copies of your passport or visa photo onto a standard 4&times;6 inch, 5&times;7 inch, or A4 print sheet with clean cutting borders inside your browser.</p>
+    </section>
+
+    <section class="tool-card" aria-label="Printable Passport Photo Sheet Maker">
+      <div class="tool-grid">
+        <div>
+          <div class="dropzone" id="sheet-dropzone" tabindex="0" role="button" aria-label="Upload passport photo for print sheet">
+            <input type="file" id="sheet-input" accept="image/jpeg,image/png,image/webp,image/bmp" />
+            <div class="dropzone-title">Click to choose your passport photo or drop it here</div>
+            <div class="dropzone-sub">Processed locally &mdash; builds a crisp 300 DPI print layout</div>
+          </div>
+
+          <div class="controls-stack">
+            <div class="field">
+              <label for="sheet-paper">Paper Size (300 DPI)</label>
+              <select id="sheet-paper">
+                <option value="4x6">4 &times; 6 inch Photo Paper (1800 &times; 1200 px)</option>
+                <option value="5x7">5 &times; 7 inch Photo Paper (2100 &times; 1500 px)</option>
+                <option value="a4">A4 Sheet Portrait (2480 &times; 3508 px)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sheet-photo-size">Passport Photo Cut Size</label>
+              <select id="sheet-photo-size">
+                <option value="35x45">3.5 &times; 4.5 cm &mdash; Standard Exam / Passport / EU / India</option>
+                <option value="51x51">2 &times; 2 inch (51 &times; 51 mm) &mdash; US Passport / Visa</option>
+                <option value="30x40">3.0 &times; 4.0 cm &mdash; Compact ID Photo</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="sheet-copies">Number of Copies</label>
+                <select id="sheet-copies">
+                  <option value="auto">Fill Full Sheet (Maximum Fit)</option>
+                  <option value="4">4 Copies</option>
+                  <option value="6">6 Copies</option>
+                  <option value="8">8 Copies</option>
+                  <option value="12">12 Copies</option>
+                  <option value="20">20 Copies (A4)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sheet-gap">Spacing Gap (px @ 300 DPI)</label>
+                <input type="number" id="sheet-gap" min="0" max="80" value="24" />
+              </div>
+            </div>
+
+            <label class="checkbox-line">
+              <input type="checkbox" id="sheet-cut-border" checked />
+              <span>Add thin grey cutting border around each photo</span>
+            </label>
+
+            <div class="btn-row">
+              <button type="button" id="sheet-build-btn" class="btn btn-primary" disabled>Generate Print Sheet</button>
+              <button type="button" id="sheet-dl-jpg" class="btn btn-success" disabled>Download Print JPG</button>
+              <button type="button" id="sheet-dl-pdf" class="btn btn-outline" disabled>Download Print PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview-panel" aria-live="polite">
+          <div class="preview-stage">
+            <img id="sheet-preview-img" alt="Printable passport sheet preview" hidden />
+            <div id="sheet-preview-placeholder" class="preview-placeholder">
+              Upload one passport photo to preview the multi-copy printable sheet here.
+            </div>
+          </div>
+
+          <div class="stats-box">
+            <div class="stat-line">
+              <span class="stat-label">Copies on sheet</span>
+              <span class="stat-value" id="sheet-stat-count">&mdash;</span>
+            </div>
+            <div class="stat-line">
+              <span class="stat-label">Sheet resolution &amp; size</span>
+              <span class="stat-value" id="sheet-stat-size">&mdash;</span>
+            </div>
+          </div>
+
+          <div id="sheet-status" class="status-banner status-ok" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <article class="editorial-section">
+      <h2>How to Print Passport Photos at Lab Quality on a Budget</h2>
+      <p>Studio prints for a handful of passport photographs can be expensive when you only need a quick sheet for college forms, visa interviews, or physical ID submissions. By tiling 6 to 8 photos onto a standard <strong>4&times;6 inch</strong> glossy print sheet (or up to 30 photos on an <strong>A4</strong> sheet) at <strong>300 DPI</strong>, any local print kiosk or photo lab can print the entire sheet for the price of a single postcard print.</p>
+
+      <h3>Recommended Paper &amp; Printer Settings</h3>
+      <ul>
+        <li><strong>Photo kiosks &amp; pharmacies:</strong> Choose <strong>4 &times; 6 inch Photo Paper</strong>, download the <strong>Print JPG</strong>, and request <em>&ldquo;Borderless / Actual Size&rdquo;</em> printing so the photos keep true physical dimensions.</li>
+        <li><strong>Home inkjet or office printers:</strong> Choose <strong>A4 Sheet Portrait</strong>, download the <strong>Print PDF</strong>, and select <strong>100% / Actual Size</strong> (never &ldquo;Scale to fit&rdquo; with extra margins) in your PDF print dialog.</li>
+        <li><strong>Need an online upload file instead of paper prints?</strong> Switch to our <a href="/">Exact KB Photo &amp; Signature Resizer</a> to size a single headshot down to 20 KB&ndash;50 KB.</li>
+      </ul>
+
+      <h3>Quick Capacity Reference (at 300 DPI)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Paper Sheet</th>
+              <th>3.5 &times; 4.5 cm Photos</th>
+              <th>2 &times; 2 inch (US/Visa) Photos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>4 &times; 6 inch Landscape (1800 &times; 1200 px)</td>
+              <td>Up to 8 photos (4 &times; 2)</td>
+              <td>Up to 4 photos (2 &times; 2) with tight spacing</td>
+            </tr>
+            <tr>
+              <td>5 &times; 7 inch Landscape (2100 &times; 1500 px)</td>
+              <td>Up to 8 photos (4 &times; 2)</td>
+              <td>Up to 6 photos (3 &times; 2)</td>
+            </tr>
+            <tr>
+              <td>A4 Portrait (2480 &times; 3508 px)</td>
+              <td>Up to 30 photos (5 &times; 6)</td>
+              <td>Up to 15 photos (3 &times; 5)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <section class="editorial-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How many 3.5 &times; 4.5 cm passport photos fit on a 4&times;6 inch print sheet?</summary>
+          <p>Up to 8 standard 3.5 &times; 4.5 cm passport photos (4 across by 2 down) fit cleanly on a 4&times;6 inch 300 DPI sheet with spacing and thin grey cutting guides.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why should I select &ldquo;Actual Size / 100%&rdquo; when printing the PDF?</summary>
+          <p>If your printer scales the page down to add extra borders, every photo shrinks by 5%&ndash;10%. Printing at 100% ensures your 3.5 &times; 4.5 cm or 2 &times; 2 inch cutouts match official ruler dimensions.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="/pdf-tools">PDF Tools</a>
+        <a href="/guides">Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/site.js"></script>
+  <script type="module" src="/assets/sheet-app.js"></script>
+</body>
+</html>
