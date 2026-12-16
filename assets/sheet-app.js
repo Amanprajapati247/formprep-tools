@@ -8,7 +8,7 @@ import { assemblePdfFromJpegs, parseJpegMeta } from './pdf-engine.js';
 import { bindDropzone, downloadBytesOrBlob } from './site.js';
 
 const PAPERS = {
-  '4x6': { label: '4 x 6 inch Landscape (1800 x 1200 px)', width: 1800, height: 1200, margin: 48 },
+  '4x6': { label: '4 x 6 inch Landscape (1800 x 1200 px)', width: 1800, height: 1200, margin: 28 },
   '5x7': { label: '5 x 7 inch Landscape (2100 x 1500 px)', width: 2100, height: 1500, margin: 54 },
   a4: { label: 'A4 Portrait (2480 x 3508 px)', width: 2480, height: 3508, margin: 72 }
 };
