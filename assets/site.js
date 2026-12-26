@@ -6,19 +6,20 @@
 const THEME_STORAGE_KEY = 'formprep_theme';
 
 function applyTheme(theme) {
-  if (theme === 'dark') {
-    document.documentElement.setAttribute('data-theme', 'dark');
+  if (theme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
   } else {
-    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', 'dark');
   }
 }
 
 function initThemeToggle() {
-  let saved = 'light';
+  let saved = 'dark';
   try {
-    saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    saved = stored === 'light' ? 'light' : 'dark';
   } catch {
-    saved = 'light';
+    saved = 'dark';
   }
   applyTheme(saved);
 
@@ -56,7 +57,7 @@ function initThemeToggle() {
   syncLabel(saved);
 
   btn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     applyTheme(next);
     syncLabel(next);
     try {

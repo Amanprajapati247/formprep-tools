@@ -1,33 +1,4 @@
 :root {
-  --bg: #f4f7fb;
-  --bg-glow-1: rgba(14, 165, 233, 0.14);
-  --bg-glow-2: rgba(99, 102, 241, 0.14);
-  --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.84);
-  --surface-alt: #eef3fa;
-  --border: rgba(148, 163, 184, 0.28);
-  --border-strong: #cbd5e1;
-  --text: #0b1220;
-  --text-muted: #475569;
-  --text-prose: #334155;
-  --primary: #0284c7;
-  --primary-2: #4f46e5;
-  --primary-hover: #0369a1;
-  --primary-soft: rgba(14, 165, 233, 0.12);
-  --accent: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --accent-text: #047857;
-  --warn: #b45309;
-  --warn-soft: #fef3c7;
-  --danger: #b91c1c;
-  --radius: 16px;
-  --radius-sm: 10px;
-  --shadow: 0 12px 34px -10px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
-  --glow: 0 0 0 1px rgba(14, 165, 233, 0.22), 0 14px 36px -12px rgba(79, 70, 229, 0.18);
-  --max-w: 1120px;
-}
-
-[data-theme='dark'] {
   --bg: #070b14;
   --bg-glow-1: rgba(56, 189, 248, 0.16);
   --bg-glow-2: rgba(129, 140, 248, 0.16);
@@ -49,8 +20,37 @@
   --warn: #fbbf24;
   --warn-soft: rgba(245, 158, 11, 0.16);
   --danger: #f87171;
+  --radius: 16px;
+  --radius-sm: 10px;
   --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
   --glow: 0 0 0 1px rgba(56, 189, 248, 0.28), 0 18px 42px -12px rgba(56, 189, 248, 0.18);
+  --max-w: 1120px;
+}
+
+[data-theme='light'] {
+  --bg: #f4f7fb;
+  --bg-glow-1: rgba(14, 165, 233, 0.14);
+  --bg-glow-2: rgba(99, 102, 241, 0.14);
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-alt: #eef3fa;
+  --border: rgba(148, 163, 184, 0.28);
+  --border-strong: #cbd5e1;
+  --text: #0b1220;
+  --text-muted: #475569;
+  --text-prose: #334155;
+  --primary: #0284c7;
+  --primary-2: #4f46e5;
+  --primary-hover: #0369a1;
+  --primary-soft: rgba(14, 165, 233, 0.12);
+  --accent: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-text: #047857;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --shadow: 0 12px 34px -10px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --glow: 0 0 0 1px rgba(14, 165, 233, 0.22), 0 14px 36px -12px rgba(79, 70, 229, 0.18);
 }
 
 *,
@@ -888,19 +888,19 @@ details.faq-item p {
   letter-spacing: 0.03em;
 }
 
-.tile-blue { background: rgba(59, 130, 246, 0.16); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.28); }
-.tile-green { background: rgba(16, 185, 129, 0.16); color: #059669; border: 1px solid rgba(16, 185, 129, 0.28); }
-.tile-amber { background: rgba(245, 158, 11, 0.18); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3); }
-.tile-purple { background: rgba(139, 92, 246, 0.16); color: #7c3aed; border: 1px solid rgba(139, 92, 246, 0.28); }
-.tile-rose { background: rgba(244, 63, 94, 0.16); color: #e11d48; border: 1px solid rgba(244, 63, 94, 0.28); }
-.tile-teal { background: rgba(20, 184, 166, 0.16); color: #0d9488; border: 1px solid rgba(20, 184, 166, 0.28); }
+.tile-blue { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.28); }
+.tile-green { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
+.tile-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+.tile-purple { background: rgba(139, 92, 246, 0.16); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.28); }
+.tile-rose { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.28); }
+.tile-teal { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; border: 1px solid rgba(20, 184, 166, 0.28); }
 
-[data-theme='dark'] .tile-blue { color: #60a5fa; }
-[data-theme='dark'] .tile-green { color: #34d399; }
-[data-theme='dark'] .tile-amber { color: #fbbf24; }
-[data-theme='dark'] .tile-purple { color: #a78bfa; }
-[data-theme='dark'] .tile-rose { color: #fb7185; }
-[data-theme='dark'] .tile-teal { color: #2dd4bf; }
+[data-theme='light'] .tile-blue { color: #2563eb; }
+[data-theme='light'] .tile-green { color: #059669; }
+[data-theme='light'] .tile-amber { color: #d97706; }
+[data-theme='light'] .tile-purple { color: #7c3aed; }
+[data-theme='light'] .tile-rose { color: #e11d48; }
+[data-theme='light'] .tile-teal { color: #0d9488; }
 
 .tool-tile h2 {
   margin: 0;
