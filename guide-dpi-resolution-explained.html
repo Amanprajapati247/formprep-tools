@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DPI, Pixels, Centimeters &amp; Inches Explained for Forms and Printing | FormPrep Tools</title>
+  <meta name="description" content="Understand how DPI, pixel dimensions, centimeters, and inches relate when resizing passport photos for web forms or printing 300 DPI 4x6 and A4 photo sheets." />
+  <link rel="canonical" href="https://fomrprep.xyz/guide-dpi-resolution-explained" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DPI, Pixels, Centimeters &amp; Inches Explained for Forms and Printing | FormPrep Tools" />
+  <meta property="og:description" content="Understand how DPI, pixel dimensions, centimeters, and inches relate when resizing passport photos for web forms or printing 300 DPI 4x6 and A4 photo sheets." />
+  <meta property="og:url" content="https://fomrprep.xyz/guide-dpi-resolution-explained" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <meta name="google-adsense-account" content="ca-pub-1685735363455634" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1685735363455634" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="/">Photo &amp; Signature</a>
+        <a href="/pdf-tools">PDF Tools</a>
+        <a href="/image-to-pdf">Images to PDF</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Resolution Reference</span>
+      <h1>DPI, Pixels, Centimeters &amp; Inches Explained</h1>
+      <p>Clear up the biggest source of confusion on official photo guidelines: why DPI matters for print sizing, how to convert cm to px, and what web portals actually verify.</p>
+    </section>
+
+    <article class="editorial-section">
+      <h2>The Core Difference Between Pixels and DPI</h2>
+      <p><strong>Pixels (px)</strong> are the actual dots stored in a digital image file (for example, <code>200 px &times; 230 px</code>). <strong>DPI (dots per inch)</strong>, sometimes called PPI on screens, is simply a scaling ratio telling a printer how tightly to pack those pixels onto physical paper.</p>
+      <p>For example, a <code>600 &times; 600 px</code> image printed at <code>300 DPI</code> measures exactly <code>2 &times; 2 inches</code> on paper, whereas the same <code>600 &times; 600 px</code> file printed at <code>150 DPI</code> comes out twice as large physically (<code>4 &times; 4 inches</code>) but half as sharp.</p>
+
+      <h2>Exact Conversion Formulas</h2>
+      <div class="formula-box">
+        Pixels from Inches = Inches &times; DPI<br />
+        Pixels from Centimeters = (Centimeters &divide; 2.54) &times; DPI<br />
+        Pixels from Millimeters = (Millimeters &divide; 25.4) &times; DPI
+      </div>
+
+      <h2>Quick Reference Chart (200 DPI vs. 300 DPI)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Physical Size</th>
+              <th>At 150 DPI (Compact Scan)</th>
+              <th>At 200 DPI (Web Portal)</th>
+              <th>At 300 DPI (Lab Print)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>3.5 &times; 4.5 cm (Passport)</td>
+              <td>207 &times; 266 px</td>
+              <td>275 &times; 354 px</td>
+              <td>413 &times; 531 px</td>
+            </tr>
+            <tr>
+              <td>2.0 &times; 2.0 in (US / Visa)</td>
+              <td>300 &times; 300 px</td>
+              <td>400 &times; 400 px</td>
+              <td>600 &times; 600 px</td>
+            </tr>
+            <tr>
+              <td>3.5 &times; 1.5 cm (Signature)</td>
+              <td>207 &times; 89 px</td>
+              <td>276 &times; 118 px</td>
+              <td>413 &times; 177 px</td>
+            </tr>
+            <tr>
+              <td>4 &times; 6 in Photo Sheet</td>
+              <td>600 &times; 900 px</td>
+              <td>800 &times; 1200 px</td>
+              <td>1200 &times; 1800 px</td>
+            </tr>
+            <tr>
+              <td>A4 Page (21.0 &times; 29.7 cm)</td>
+              <td>1240 &times; 1754 px</td>
+              <td>1654 &times; 2339 px</td>
+              <td>2480 &times; 3508 px</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why Online Web Portals Check Pixel Dimensions First</h2>
+      <p>Browser upload validators cannot &ldquo;see&rdquo; physical centimeters directly&mdash;they inspect image width and height in pixels alongside total file size in KB. When an exam notice requests <em>&ldquo;3.5 cm &times; 4.5 cm at 200 DPI, 20&ndash;50 KB&rdquo;</em>, entering <code>275 &times; 354 px</code> (or the portal&rsquo;s exact pixel table like <code>200 &times; 230 px</code>) into our <a href="/">Exact KB Photo &amp; Signature Resizer</a> gives you the exact dimensions needed.</p>
+      <p>By contrast, if you are printing physical wallet photos at a kiosk or printer, use <strong>300 DPI</strong> inside our <a href="/photo-sheet">Passport Photo Print Sheet Maker</a> so edges, hair, and facial details print sharply without jagged edges.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="/pdf-tools">PDF Tools</a>
+        <a href="/guides">Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/site.js"></script>
+</body>
+</html>

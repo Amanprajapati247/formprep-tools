@@ -12,7 +12,8 @@ A zero-backend, browser-only website for preparing passport photos, signatures, 
 - `image-to-pdf.html` — Multi-image to Target-KB PDF Converter (pure JS PDF builder, page reordering, A4 auto-orientation, guide + FAQ).
 - `pdf-to-jpg.html` — Extract embedded JPG/PNG images from scanned PDFs (individual or ZIP download).
 - `watermark-pdf.html` — Stamp diagonal text watermarks and footer page numbers onto PDFs.
-- `guides.html`, `guide-photo-kb-rules.html`, `guide-pdf-compression.html` — Supporting editorial guides for SEO and user help.
+- `guides.html` plus 10 in-depth reference guides (`guide-*.html`) covering photo rules, DPI math, PDF shrinking, upload error fixes, resume optimization, KYC watermarking, and client-side privacy.
+- Futuristic glassmorphic UI with 1-tap preset chips, 3-step visual flows, and Light/Dark theme toggle (`assets/styles.css`, `assets/site.js`).
 - `about.html`, `contact.html`, `privacy-policy.html`, `terms.html` — Standard trust & legal pages.
 - `robots.txt`, `sitemap.xml`, & `ads.txt` — Search indexing and AdSense authorization files.
 

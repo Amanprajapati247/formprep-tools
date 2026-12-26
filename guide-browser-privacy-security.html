@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client-Side vs. Cloud Uploads: Protecting IDs, Signatures &amp; PDFs | FormPrep Tools</title>
+  <meta name="description" content="Learn why local in-browser file processing keeps personal identity cards, signatures, and certificates safer than uploading documents to remote servers." />
+  <link rel="canonical" href="https://fomrprep.xyz/guide-browser-privacy-security" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Client-Side vs. Cloud Uploads: Protecting IDs, Signatures &amp; PDFs | FormPrep Tools" />
+  <meta property="og:description" content="Learn why local in-browser file processing keeps personal identity cards, signatures, and certificates safer than uploading documents to remote servers." />
+  <meta property="og:url" content="https://fomrprep.xyz/guide-browser-privacy-security" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <meta name="google-adsense-account" content="ca-pub-1685735363455634" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1685735363455634" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="/">Photo &amp; Signature</a>
+        <a href="/pdf-tools">PDF Tools</a>
+        <a href="/image-to-pdf">Images to PDF</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Privacy &amp; Architecture</span>
+      <h1>Local Browser Processing vs. Cloud Document Uploads</h1>
+      <p>Understand what happens to your passport photos, handwritten signatures, and identity PDFs on traditional upload sites versus pure client-side tools.</p>
+    </section>
+
+    <article class="editorial-section">
+      <h2>The Hidden Risk of Traditional &ldquo;Free File Converters&rdquo;</h2>
+      <p>Whenever you use a typical server-based PDF compressor or photo resizer, your browser transmits the full file over the internet to someone else&rsquo;s server. Even when sites promise automatic deletion after an hour or 24 hours, your passport scan, signature image, tax record, or academic certificate passes through remote load balancers, temporary disks, and server logs outside your control.</p>
+
+      <h2>How Client-Side Processing Works Instead</h2>
+      <p>Modern browsers ship with fast, standardized APIs capable of decoding images, rendering graphics, reading binary streams, and compressing files entirely in local memory:</p>
+      <ul>
+        <li><strong>HTML5 Canvas &amp; ImageBitmap:</strong> Decodes JPG, PNG, and WebP pixels locally, handles orientation metadata, crops or pads frames cleanly, and runs binary quality searches in milliseconds.</li>
+        <li><strong>Web Compression Streams &amp; Typed Arrays:</strong> Enables JavaScript to parse PDF object trees, deflate uncompressed content streams, merge or split pages, and assemble valid ZIP files without sending a single byte over the network.</li>
+        <li><strong>Instant Memory Disposal:</strong> Blob URLs and image buffers exist strictly inside your active tab and are cleared when you click Reset or close the browser tab.</li>
+      </ul>
+
+      <h2>How You Can Verify Any Tool Is Truly Local</h2>
+      <ol>
+        <li>Open any tool page on <a href="/">FormPrep Tools</a>.</li>
+        <li>Switch your device to Airplane Mode (or open Developer Tools &rarr; Network tab in your browser).</li>
+        <li>Select a photo or PDF and run Resize, Merge, Split, or Compress&mdash;zero file upload requests leave your computer, and the output downloads directly from local memory.</li>
+      </ol>
+
+      <h2>Additional Good Habits for Sensitive PDFs</h2>
+      <p>Even when preparing documents safely on your own device, always review copies before emailing them to third parties: remove unneeded pages via <a href="/split-pdf">Split PDF</a> and stamp a purpose label onto identity copies using <a href="/watermark-pdf">Watermark PDF</a> whenever permitted.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="/pdf-tools">PDF Tools</a>
+        <a href="/guides">Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/site.js"></script>
+</body>
+</html>

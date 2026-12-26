@@ -1,8 +1,109 @@
 /**
- * Shared site UI helpers: mobile navigation, current year, and file dropzone binding.
+ * Shared site UI helpers: theme toggle, mobile navigation, current year,
+ * quick-action preset chips, and drag-and-drop file binding.
  */
 
+const THEME_STORAGE_KEY = 'formprep_theme';
+
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+}
+
+function initThemeToggle() {
+  let saved = 'light';
+  try {
+    saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+  } catch {
+    saved = 'light';
+  }
+  applyTheme(saved);
+
+  const navWrap = document.querySelector('.nav-wrap');
+  if (!navWrap) return;
+
+  let controls = navWrap.querySelector('.nav-controls');
+  const menuBtn = navWrap.querySelector('[data-nav-toggle]');
+  if (!controls) {
+    controls = document.createElement('div');
+    controls.className = 'nav-controls';
+    navWrap.appendChild(controls);
+    if (menuBtn) {
+      controls.appendChild(menuBtn);
+    }
+  }
+
+  let btn = controls.querySelector('[data-theme-toggle]');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-toggle';
+    btn.setAttribute('data-theme-toggle', 'true');
+    btn.setAttribute('aria-label', 'Toggle dark or light studio theme');
+    if (menuBtn) {
+      controls.insertBefore(btn, menuBtn);
+    } else {
+      controls.appendChild(btn);
+    }
+  }
+
+  const syncLabel = (t) => {
+    btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+  };
+  syncLabel(saved);
+
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    syncLabel(next);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors in private mode
+    }
+  });
+}
+
+function initQuickChips() {
+  document.querySelectorAll('[data-chip-group]').forEach((group) => {
+    const chips = Array.from(group.querySelectorAll('[data-chip-set]'));
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+
+        try {
+          const updates = JSON.parse(chip.getAttribute('data-chip-set') || '{}');
+          Object.entries(updates).forEach(([selector, val]) => {
+            const target = document.querySelector(selector);
+            if (!target) return;
+            target.value = String(val);
+            target.dispatchEvent(new Event('input', { bubbles: true }));
+            target.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+        } catch {
+          // Ignore malformed JSON attribute
+        }
+
+        const clickSelector = chip.getAttribute('data-chip-click');
+        if (clickSelector) {
+          const actionBtn = document.querySelector(clickSelector);
+          if (actionBtn && !actionBtn.disabled) {
+            actionBtn.click();
+          }
+        }
+      });
+    });
+  });
+}
+
 export function initSiteChrome() {
+  initThemeToggle();
+  initQuickChips();
+
   const toggleBtn = document.querySelector('[data-nav-toggle]');
   const nav = document.querySelector('[data-site-nav]');
 

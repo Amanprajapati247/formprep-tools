@@ -38,7 +38,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="/">
-        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
         <span>FormPrep Tools</span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -61,6 +61,11 @@
     </section>
 
     <section class="tool-card" aria-label="Watermark and Page Numbers Tool">
+      <div class="step-flow" aria-label="3 quick steps">
+        <div class="step-pill"><span class="step-num">1</span><span>Drop PDF document</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Pick stamp &amp; numbering</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Apply &amp; download PDF</span></div>
+      </div>
       <div class="tool-grid">
         <div>
           <div class="dropzone" id="wm-dropzone" tabindex="0" role="button" aria-label="Select PDF to watermark or number">
@@ -70,6 +75,16 @@
           </div>
 
           <div class="controls-stack">
+            <div class="field">
+              <label>Quick Stamp Presets</label>
+              <div class="preset-chips" data-chip-group>
+                <button type="button" class="chip-btn" data-chip-set='{"#wm-text":"FOR KYC VERIFICATION ONLY"}'>FOR KYC ONLY</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#wm-text":"SELF ATTESTED"}'>SELF ATTESTED</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#wm-text":"CONFIDENTIAL"}'>CONFIDENTIAL</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#wm-text":"SAMPLE COPY"}'>SAMPLE COPY</button>
+              </div>
+            </div>
+
             <div class="field">
               <label for="wm-text">Diagonal Watermark Text (Optional)</label>
               <input type="text" id="wm-text" placeholder="e.g. FOR VERIFICATION ONLY" maxlength="60" />
@@ -144,9 +159,32 @@
 
     <article class="editorial-section">
       <h2>Why Watermark Shared Identity Documents?</h2>
-      <p>When submitting copies of ID cards, rental agreements, or financial records for KYC, onboarding, or rental verification, stamping a semi-transparent diagonal note (such as <em>&ldquo;FOR RENTAL APPLICATION &mdash; DEC 2026&rdquo;</em>) makes clear why the copy was issued while keeping every key number underneath easy to read.</p>
+      <p>When submitting copies of ID cards, rental agreements, or financial records for KYC, HR onboarding, or rental verification, stamping a semi-transparent diagonal note (such as <em>&ldquo;FOR RENTAL APPLICATION &mdash; DEC 2026&rdquo;</em>) records clearly why the copy was issued while keeping every key number underneath easy to read.</p>
       <p>Combined multi-page PDFs built with <a href="/merge-pdf">Merge PDF</a> also benefit from clean footer page numbering so reviewers can confirm no pages are missing.</p>
+
+      <h3>Choosing Safe Opacity &amp; Numbering Options</h3>
+      <ul>
+        <li><strong>Light (18%) to Balanced (28%) opacity:</strong> Keeps ID numbers, barcodes, QR codes, and signatures legible for reviewers while clearly displaying your purpose label across the page.</li>
+        <li><strong>Page Numbers only:</strong> Leave the watermark text field empty and keep <em>Add Footer Page Numbers</em> checked if you simply want <code>Page 1 of N</code> or <code>1 / N</code> stamped along the bottom margin.</li>
+        <li><strong>Zero rasterization bloat:</strong> Both watermarks and page numbers use native built-in PDF Helvetica vector commands, adding only ~1 KB to your total file size while keeping text selectable.</li>
+      </ul>
+
+      <p>For guidance on when watermarks help versus when automated government forms forbid annotations, read our <a href="/guide-watermark-kyc-safety">Safe Watermarking Guide for ID &amp; KYC Copies</a>.</p>
     </article>
+
+    <section class="editorial-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does adding a watermark make existing PDF text unsearchable?</summary>
+          <p>No. Both the watermark and page numbers are added as lightweight PDF vector text overlays using the built-in Helvetica font, so existing document text stays selectable and crisp.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I add only page numbers without a diagonal watermark?</summary>
+          <p>Yes. Keep the Watermark Text input blank, enable <strong>Add Footer Page Numbers</strong>, select your format and position, and click <strong>Apply to PDF</strong>.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

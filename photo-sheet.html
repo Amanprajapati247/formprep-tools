@@ -66,6 +66,11 @@
     </section>
 
     <section class="tool-card" aria-label="Printable Passport Photo Sheet Maker">
+      <div class="step-flow" aria-label="3 quick steps">
+        <div class="step-pill"><span class="step-num">1</span><span>Upload 1 passport photo</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Pick 4&times;6, 5&times;7, or A4 sheet</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Download Print JPG or PDF</span></div>
+      </div>
       <div class="tool-grid">
         <div>
           <div class="dropzone" id="sheet-dropzone" tabindex="0" role="button" aria-label="Upload passport photo for print sheet">
@@ -75,6 +80,15 @@
           </div>
 
           <div class="controls-stack">
+            <div class="field">
+              <label>Quick 1-Tap Sheet Presets</label>
+              <div class="preset-chips" data-chip-group>
+                <button type="button" class="chip-btn is-active" data-chip-set='{"#sheet-paper":"4x6","#sheet-photo-size":"35x45","#sheet-copies":"auto"}'>8 Photos (4&times;6 &bull; 3.5&times;4.5 cm)</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#sheet-paper":"4x6","#sheet-photo-size":"51x51","#sheet-copies":"auto"}'>4 Photos (4&times;6 &bull; 2&times;2 in)</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#sheet-paper":"a4","#sheet-photo-size":"35x45","#sheet-copies":"auto"}'>30 Photos (A4 Sheet)</button>
+              </div>
+            </div>
+
             <div class="field">
               <label for="sheet-paper">Paper Size (300 DPI)</label>
               <select id="sheet-paper">

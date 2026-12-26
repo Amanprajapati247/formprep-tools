@@ -46,7 +46,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="/">
-        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
         <span>FormPrep Tools</span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -69,6 +69,11 @@
     </section>
 
     <section class="tool-card" aria-label="Compress PDF Tool">
+      <div class="step-flow" aria-label="3 quick steps">
+        <div class="step-pill"><span class="step-num">1</span><span>Drop your PDF file</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Choose KB target</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Compress &amp; download</span></div>
+      </div>
       <div class="tool-grid">
         <div>
           <div class="dropzone" id="comp-dropzone" tabindex="0" role="button" aria-label="Select a PDF file to compress">
@@ -78,6 +83,17 @@
           </div>
 
           <div class="controls-stack">
+            <div class="field">
+              <label>Common Portal Size Caps</label>
+              <div class="preset-chips" data-chip-group>
+                <button type="button" class="chip-btn" data-chip-set='{"#comp-target-kb":"100"}'>Under 100 KB</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#comp-target-kb":"200"}'>Under 200 KB</button>
+                <button type="button" class="chip-btn is-active" data-chip-set='{"#comp-target-kb":"250"}'>Under 250 KB</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#comp-target-kb":"500"}'>Under 500 KB</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#comp-target-kb":"1000"}'>Under 1 MB</button>
+              </div>
+            </div>
+
             <div class="field-row">
               <div class="field">
                 <label for="comp-target-kb">Target Max PDF Size (KB)</label>
@@ -133,7 +149,46 @@
         <li><strong>Image stream budgeting:</strong> Scans and camera photos inside your PDF are resized cleanly to document-appropriate dimensions (1240&ndash;2200 px) and binary-searched for the sharpest JPEG quality that fits your byte cap.</li>
         <li><strong>Stream compression &amp; cleanup:</strong> Uncompressed content streams are deflated with standard <code>/FlateDecode</code> and redundant/orphan PDF objects are dropped automatically.</li>
       </ol>
-      <p>Creating a brand-new PDF from smartphone photos? You can also jump directly to <a href="/image-to-pdf">Images to Target-KB PDF</a> or read our <a href="/guide-pdf-compression">PDF Compression Guide</a>.</p>
+
+      <h3>Choosing Realistic Target KB Limits by Page Count</h3>
+      <p>When reducing scanned certificates, academic transcripts, or ID documents, the visual sharpness of small numbers depends on how much byte budget each page receives. Use this practical guide before submitting to an application portal:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document Length</th>
+              <th>Recommended Target KB</th>
+              <th>Suggested Scan Clarity</th>
+              <th>Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1&ndash;2 Pages</td>
+              <td>100 KB &ndash; 200 KB</td>
+              <td>Balanced (1650 px)</td>
+              <td>Single certificate, degree, or front/back ID card</td>
+            </tr>
+            <tr>
+              <td>3&ndash;5 Pages</td>
+              <td>250 KB &ndash; 500 KB</td>
+              <td>Balanced (1650 px)</td>
+              <td>Multi-semester marksheets or resume + cover letter</td>
+            </tr>
+            <tr>
+              <td>6&ndash;12 Pages</td>
+              <td>500 KB &ndash; 1024 KB</td>
+              <td>Compact (1240 px)</td>
+              <td>Full academic transcript packet or tax filing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Scanned PDFs vs. Digital Text PDFs</h3>
+      <p>A PDF exported directly from Microsoft Word, Google Docs, or a banking portal mostly stores text instructions and font data rather than camera pixels, so it is often already 40 KB&ndash;120 KB. By contrast, a smartphone scan or scanner output stores large raw or high-quality images inside each page, frequently ballooning to 3 MB&ndash;15 MB. Our browser compressor targets those embedded image streams first so digital text stays selectable while bloated scans shrink dramatically.</p>
+
+      <p>Creating a brand-new PDF from smartphone photos? Jump directly to <a href="/image-to-pdf">Images to Target-KB PDF</a>, read our <a href="/guide-pdf-compression">PDF Compression Guide</a>, or review <a href="/guide-resume-cv-pdf-optimization">Resume PDF Optimization</a>.</p>
     </article>
 
     <section class="editorial-section">
@@ -146,6 +201,14 @@
         <details class="faq-item">
           <summary>Are password-protected PDFs supported?</summary>
           <p>No. Encrypted PDFs must be unlocked first before any client-side browser tool can inspect or optimize their internal image streams.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does compressing a PDF remove clickable links or selectable text?</summary>
+          <p>No. Because FormPrep Tools keeps native PDF page streams intact and only re-encodes large embedded raster scans, digital text remains sharp and selectable.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are my documents uploaded to any cloud server?</summary>
+          <p>Never. All image decoding, JPEG quality search, and PDF object reconstruction run strictly in your local browser memory.</p>
         </details>
       </div>
     </section>

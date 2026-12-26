@@ -62,7 +62,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="/">
-        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
         <span>FormPrep Tools</span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -85,6 +85,11 @@
     </section>
 
     <section class="tool-card" aria-label="Photo and Signature Resizer">
+      <div class="step-flow" aria-label="3 quick steps">
+        <div class="step-pill"><span class="step-num">1</span><span>Drop photo or signature</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Tap a preset or set KB</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Check live preview &amp; save</span></div>
+      </div>
       <div class="tool-grid">
         <div>
           <div class="dropzone" id="photo-dropzone" tabindex="0" role="button" aria-label="Upload photo or signature image">
@@ -94,6 +99,17 @@
           </div>
 
           <div class="controls-stack">
+            <div class="field">
+              <label>Quick 1-Tap Presets</label>
+              <div class="preset-chips" data-chip-group>
+                <button type="button" class="chip-btn is-active" data-chip-set='{"#preset-select":"passport-std"}'>Passport (20&ndash;50 KB)</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#preset-select":"passport-35x45"}'>3.5&times;4.5 cm (20&ndash;100 KB)</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#preset-select":"signature-std"}'>Signature (10&ndash;20 KB)</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#preset-select":"square-id"}'>Square ID (300&times;300)</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#preset-select":"doc-a4"}'>Document (&le; 200 KB)</button>
+              </div>
+            </div>
+
             <div class="field">
               <label for="preset-select">Portal Preset</label>
               <select id="preset-select"></select>
@@ -262,7 +278,42 @@
       </div>
 
       <h3>Why Binary Quality Search Beats Simple Compression</h3>
-      <p>A photo compressed blindly at 30% quality might drop to 11 KB&mdash;smaller than a portal&rsquo;s 20 KB minimum&mdash;causing an unexpected rejection even though the file is tiny. FormPrep Tools tests quality levels via binary search to pick the <strong>highest visual clarity</strong> that stays safely under your Max KB limit while remaining above your Min KB threshold whenever possible. For deeper troubleshooting, read our <a href="/guide-photo-kb-rules">Complete Portal Upload Rules Guide</a>.</p>
+      <p>A photo compressed blindly at 30% quality might drop to 11 KB&mdash;smaller than a portal&rsquo;s 20 KB minimum&mdash;causing an unexpected rejection even though the file is tiny. FormPrep Tools tests quality levels via binary search to pick the <strong>highest visual clarity</strong> that stays safely under your Max KB limit while remaining above your Min KB threshold whenever possible. For deeper troubleshooting, read our <a href="/guide-photo-kb-rules">Complete Portal Upload Rules Guide</a> or <a href="/guide-exam-portal-upload-errors">Portal Upload Error Fixes</a>.</p>
+
+      <h3>Troubleshooting Common Photo &amp; Signature Errors</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Portal Error Message</th>
+              <th>What Actually Caused It</th>
+              <th>Exact Setting to Fix It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&ldquo;Image dimensions do not match&rdquo;</td>
+              <td>Original phone aspect ratio differs from portal box (for example, 4:3 vs 200 &times; 230)</td>
+              <td>Enter exact Width &times; Height with <em>Keep proportions</em> unchecked and choose <strong>Crop to Fill</strong></td>
+            </tr>
+            <tr>
+              <td>&ldquo;File size below minimum KB&rdquo;</td>
+              <td>Clean white-paper signature compressed below 10 KB</td>
+              <td>Switch to <em>Wide Signature (300 &times; 100 px)</em> or increase Width/Height slightly</td>
+            </tr>
+            <tr>
+              <td>&ldquo;File exceeds 50 KB&rdquo; at 49.6 KB</td>
+              <td>Portal checks decimal KB (50,000 bytes) instead of Windows KiB (51,200 bytes)</td>
+              <td>Set <strong>Max Size (KB)</strong> to <strong>47</strong> so byte size stays below 50,000 bytes</td>
+            </tr>
+            <tr>
+              <td>&ldquo;Invalid file format / corrupted&rdquo;</td>
+              <td>File saved as WebP or renamed <code>.png</code> to <code>.jpg</code> manually</td>
+              <td>Select <strong>JPG / JPEG</strong> in Format so the browser writes a true JPEG file</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </article>
 
     <section class="editorial-section">

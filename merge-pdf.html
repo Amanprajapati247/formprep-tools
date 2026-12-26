@@ -46,7 +46,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="/">
-        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
         <span>FormPrep Tools</span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -69,6 +69,11 @@
     </section>
 
     <section class="tool-card" aria-label="Merge PDF Tool">
+      <div class="step-flow" aria-label="3 quick steps">
+        <div class="step-pill"><span class="step-num">1</span><span>Drop 2 or more PDFs</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Reorder &amp; filter pages</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Merge &amp; download</span></div>
+      </div>
       <div class="tool-grid">
         <div>
           <div class="dropzone" id="merge-dropzone" tabindex="0" role="button" aria-label="Select PDF files to merge">
@@ -121,7 +126,41 @@
 
     <article class="editorial-section">
       <h2>How to Combine Multiple PDFs Cleanly for Online Applications</h2>
-      <p>Job applications, scholarship portals, and visa checklists often provide only a single upload slot for &ldquo;Educational Certificates&rdquo; or &ldquo;Supporting Documents.&rdquo; Using our browser-side merger lets you combine separate files&mdash;such as your cover letter, resume, and degree certificate&mdash;into one ordered document without uploading confidential PDFs to third-party servers.</p>
+      <p>Job applications, scholarship portals, university admissions, and visa checklists often provide only a single upload slot for &ldquo;Educational Certificates&rdquo; or &ldquo;Supporting Documents.&rdquo; Using our browser-side merger lets you combine separate files&mdash;such as your cover letter, resume, degree certificate, and recommendation letters&mdash;into one ordered document without uploading confidential records to third-party servers.</p>
+
+      <h3>What Happens Behind the Scenes When You Merge</h3>
+      <p>Instead of converting your pages into flat screenshots, FormPrep Tools parses the internal PDF cross-reference tables (including classic PDF 1.4 <code>xref</code> tables and PDF 1.5+ compressed <code>/ObjStm</code> object streams) directly in JavaScript. Each selected page&rsquo;s original fonts, vector drawings, links, and embedded scans are cloned into a clean unified document structure while automatically dropping unreferenced objects from skipped pages.</p>
+
+      <h3>Best Order for Common Application Packets</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Submission Type</th>
+              <th>Recommended Page Order</th>
+              <th>Post-Merge Tip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Job / Internship Application</td>
+              <td>Cover Letter &rarr; Resume &rarr; Portfolio / Transcripts</td>
+              <td>Keep total size under 1&ndash;2 MB via <a href="/compress-pdf">Compress PDF</a></td>
+            </tr>
+            <tr>
+              <td>Scholarship / University Form</td>
+              <td>Highest Degree &rarr; Marksheets &rarr; Identity Proof</td>
+              <td>Use <a href="/watermark-pdf">Page Numbers</a> so reviewers see all pages</td>
+            </tr>
+            <tr>
+              <td>Banking / Rental KYC Packet</td>
+              <td>Application Form &rarr; ID Proof &rarr; Address Proof</td>
+              <td>Add a light purpose label via <a href="/watermark-pdf">Watermark PDF</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <h3>Tips for Clean Merged PDFs</h3>
       <ul>
         <li><strong>Include only the pages you need:</strong> Use the optional page range input next to any file (e.g., <code>1-2</code>) to skip blank or instruction pages before merging.</li>
@@ -140,6 +179,10 @@
         <details class="faq-item">
           <summary>Can I change the file order before downloading?</summary>
           <p>Yes. Use the <strong>Up</strong> and <strong>Down</strong> buttons beside each file, then click <strong>Merge PDFs</strong>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I merge both scanned PDFs and Word-exported PDFs together?</summary>
+          <p>Yes. Mixed documents (for example, a Word-exported cover letter combined with scanned smartphone certificates) merge cleanly while preserving each page&rsquo;s native formatting.</p>
         </details>
       </div>
     </section>

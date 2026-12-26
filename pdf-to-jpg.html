@@ -38,7 +38,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="/">
-        <img src="favicon.svg" alt="FormPrep Tools logo" />
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
         <span>FormPrep Tools</span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -61,6 +61,11 @@
     </section>
 
     <section class="tool-card" aria-label="PDF to JPG Tool">
+      <div class="step-flow" aria-label="3 quick steps">
+        <div class="step-pill"><span class="step-num">1</span><span>Drop scanned or image PDF</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Choose JPG or PNG format</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Download files or ZIP</span></div>
+      </div>
       <div class="dropzone" id="p2j-dropzone" tabindex="0" role="button" aria-label="Select PDF to extract images">
         <input type="file" id="p2j-input" accept="application/pdf,.pdf" />
         <div class="dropzone-title">Click to choose a PDF file or drop it here</div>
@@ -101,9 +106,32 @@
 
     <article class="editorial-section">
       <h2>When to Extract Images From a PDF</h2>
-      <p>Sometimes you only have a scanned certificate or passport photo saved inside a PDF file, while an application form specifically requires a <code>.jpg</code> upload under 50 KB or 100 KB. Extracting the original embedded image preserves its sharpest resolution&mdash;and you can then resize it cleanly to exact dimensions using our <a href="/">Photo &amp; Signature Resizer</a>.</p>
-      <p><strong>Note on pure-text PDFs:</strong> If a PDF was exported directly from a word processor without embedded photos or scanned pages, there are no raster image streams inside to extract; in that case, open the PDF in your browser and print or screenshot the required page.</p>
+      <p>Sometimes you only have a scanned certificate, degree marksheet, or passport photo saved inside a PDF file, while an application form specifically requires a <code>.jpg</code> upload under 50 KB or 100 KB. Extracting the original embedded image preserves its sharpest resolution&mdash;and you can then resize it cleanly to exact dimensions using our <a href="/">Photo &amp; Signature Resizer</a>.</p>
+
+      <h3>What Types of PDFs Extract Cleanly?</h3>
+      <ul>
+        <li><strong>Scanned PDFs &amp; mobile scanner exports:</strong> Works directly because each scanned page is stored inside the PDF as an embedded JPEG or bitmap XObject stream.</li>
+        <li><strong>Certificates with embedded photos:</strong> Extracts embedded candidate photos, seals, or scanned pages at their original pixel dimensions without browser screenshot blur.</li>
+        <li><strong>Pure-text digital PDFs:</strong> If a PDF was exported directly from a word processor without embedded photos or scanned pages, there are no raster image streams inside to extract; in that case, open the PDF in your browser and print or capture the required page.</li>
+      </ul>
+
+      <h3>Choosing JPG vs. PNG Output</h3>
+      <p>Choose <strong>JPG / JPEG</strong> when uploading scans, photos, or signatures to web portals that limit file size in KB, or pick <strong>PNG (Lossless)</strong> when archiving crisp graphics or editing diagrams further without additional compression artifacts.</p>
     </article>
+
+    <section class="editorial-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Which PDFs work best with PDF to JPG Extractor?</summary>
+          <p>Scanned PDFs, photo PDFs, and image-based certificates work directly because each embedded JPEG or RGB/Gray image stream is extracted at native pixel resolution.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I resize an extracted image to 20&ndash;50 KB afterward?</summary>
+          <p>Yes. Download the extracted JPG and drop it directly into our <a href="/">Exact KB Photo &amp; Signature Resizer</a> to dial in exact pixel width, height, and KB limits.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Fix Common Online Form Upload Errors (Photo, Signature &amp; PDF) | FormPrep Tools</title>
+  <meta name="description" content="Complete troubleshooting reference for online application portal errors: invalid dimensions, file size too small or too large, corrupted PDF headers, and rejected extensions." />
+  <link rel="canonical" href="https://fomrprep.xyz/guide-exam-portal-upload-errors" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="How to Fix Common Online Form Upload Errors (Photo, Signature &amp; PDF) | FormPrep Tools" />
+  <meta property="og:description" content="Complete troubleshooting reference for online application portal errors: invalid dimensions, file size too small or too large, corrupted PDF headers, and rejected extensions." />
+  <meta property="og:url" content="https://fomrprep.xyz/guide-exam-portal-upload-errors" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <meta name="google-adsense-account" content="ca-pub-1685735363455634" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1685735363455634" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="FormPrep Tools logo" />
+        <span>FormPrep Tools</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="site-nav" id="main-nav" data-site-nav aria-label="Main navigation">
+        <a href="/">Photo &amp; Signature</a>
+        <a href="/pdf-tools">PDF Tools</a>
+        <a href="/image-to-pdf">Images to PDF</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Troubleshooting Reference</span>
+      <h1>How to Fix Common Online Form Upload Errors</h1>
+      <p>Every major rejection message you can encounter on exam, university, scholarship, visa, and recruitment portals&mdash;and the exact technical fix for each one.</p>
+    </section>
+
+    <article class="editorial-section">
+      <h2>Why Portals Reject Files That Look Fine on Your Screen</h2>
+      <p>Modern application forms run strict automated validation checks before your photograph, handwritten signature, or supporting certificate even reaches a human reviewer. Those validators inspect raw byte headers, exact pixel heights, compression signatures, and filename patterns rather than looking at the picture visually. Even a sharp, well-lit photograph fails upload if a single hidden metadata flag or byte boundary misses the server rule.</p>
+
+      <h2>1. &ldquo;Invalid Image Format&rdquo; or &ldquo;Only JPG Allowed&rdquo;</h2>
+      <p>Many users tap &ldquo;Rename&rdquo; on their phone or Windows Explorer to change <code>photo.png</code> or <code>photo.webp</code> to <code>photo.jpg</code>. However, portal validators inspect the first few binary bytes inside the file (known as magic bytes: <code>FF D8 FF</code> for true JPEG files versus <code>89 50 4E 47</code> for PNG). Renaming the extension leaves PNG bytes inside a <code>.jpg</code> name, triggering an immediate error.</p>
+      <p><strong>Fix:</strong> Re-export the file through a real image encoder such as our <a href="/">Exact KB Photo &amp; Signature Resizer</a> with <strong>JPG / JPEG</strong> selected so the underlying binary stream is rewritten cleanly.</p>
+
+      <h2>2. &ldquo;File Size Exceeds Limit&rdquo; Even When Your OS Shows Under Limit</h2>
+      <p>Operating systems and web servers do not always measure kilobytes the same way. Windows File Explorer reports binary kibibytes (where 1 KB = 1,024 bytes, so 50 KB = 51,200 bytes), whereas many JavaScript and backend validators measure decimal kilobytes (where 50 KB = 50,000 bytes). A file showing 49.4 KB on your desktop contains 50,585 bytes and fails a strict 50,000-byte limit.</p>
+      <p><strong>Fix:</strong> Whenever a form states a maximum of <code>50 KB</code> or <code>200 KB</code>, target <code>47 KB</code> or <code>190 KB</code> inside <a href="/">Photo Resizer</a> or <a href="/compress-pdf">Compress PDF</a> to guarantee your file passes both binary and decimal checks.</p>
+
+      <h2>3. &ldquo;File Too Small&rdquo; on Clean Signatures</h2>
+      <p>A dark ink signature photographed on bright white paper has huge areas of uniform color. At compact dimensions like <code>140 &times; 60 px</code>, JPEG compression shrinks the entire image to 5 KB&ndash;8 KB, failing a <code>10 KB &ndash; 20 KB</code> minimum check.</p>
+      <p><strong>Fix:</strong> Choose the <em>Wide Signature (300 &times; 100 px)</em> preset or increase Width and Height proportionally while keeping <strong>Fit Inside on White Canvas</strong> selected so the file crosses 10 KB cleanly without distorting strokes. See our dedicated <a href="/guide-signature-10kb-20kb">10 KB&ndash;20 KB Signature Guide</a> for lighting tips.</p>
+
+      <h2>4. &ldquo;Password-Protected or Corrupted PDF Cannot Be Processed&rdquo;</h2>
+      <p>Bank e-statements, national identity PDFs, and official scorecards frequently embed an owner password or user encryption dictionary, even if they open automatically in a reader. Automated portal previewers reject encrypted PDFs because server thumbnail generators cannot parse encrypted streams.</p>
+      <p><strong>Fix:</strong> Open the unlocked PDF in your browser, print it cleanly using <em>Save as PDF</em>, or if it consists of document scans, convert the unlocked pages via <a href="/image-to-pdf">Images to Target-KB PDF</a>.</p>
+
+      <h2>Quick Diagnostic Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Symptom / Portal Error</th>
+              <th>Most Likely Cause</th>
+              <th>Recommended Tool</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Face looks squashed or stretched</td>
+              <td>Original ratio forced into exact box without cropping</td>
+              <td><a href="/">Photo Resizer</a> (use <strong>Crop to Fill</strong>)</td>
+            </tr>
+            <tr>
+              <td>Signature edges clipped off</td>
+              <td>Using Cover crop on a wide signature strip</td>
+              <td><a href="/">Photo Resizer</a> (use <strong>Fit Inside on White Canvas</strong>)</td>
+            </tr>
+            <tr>
+              <td>Multi-page transcript is 6 MB</td>
+              <td>Uncompressed smartphone camera scans inside PDF</td>
+              <td><a href="/compress-pdf">Compress PDF to Target KB</a></td>
+            </tr>
+            <tr>
+              <td>PDF pages uploaded upside down</td>
+              <td>Scanner saved landscape or inverted page angle</td>
+              <td><a href="/split-pdf">Split &amp; Rotate PDF</a> (+90&deg; or +180&deg;)</td>
+            </tr>
+            <tr>
+              <td>Special characters rejected in filename</td>
+              <td>Spaces, brackets, or extra dots like <code>scan (1).v2.pdf</code></td>
+              <td>Rename using lowercase letters, numbers, and hyphens only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; <span data-current-year></span> FormPrep Tools. Client-side utility tools for form uploads.</div>
+      <div class="footer-links">
+        <a href="/pdf-tools">PDF Tools</a>
+        <a href="/guides">Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/site.js"></script>
+</body>
+</html>
