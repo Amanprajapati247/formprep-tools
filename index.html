@@ -79,23 +79,23 @@
 
   <main class="container">
     <section class="hero">
-      <span class="hero-badge">100% Browser-Only &bull; Zero Server Uploads</span>
+      <span class="hero-badge">100% Browser-Only &bull; Zero Uploads</span>
       <h1>Exact KB Photo &amp; Signature Resizer</h1>
-      <p>Prepare passport photos, signatures, and document scans to exact pixel dimensions and strict KB file-size ranges for exam, scholarship, passport, and job portals.</p>
+      <p>Resize photos and signatures to exact pixels and KB locally.</p>
     </section>
 
     <section class="tool-card" aria-label="Photo and Signature Resizer">
       <div class="step-flow" aria-label="3 quick steps">
-        <div class="step-pill"><span class="step-num">1</span><span>Drop photo or signature</span></div>
-        <div class="step-pill"><span class="step-num">2</span><span>Tap a preset or set KB</span></div>
-        <div class="step-pill"><span class="step-num">3</span><span>Check live preview &amp; save</span></div>
+        <div class="step-pill"><span class="step-num">1</span><span>Drop photo</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Pick preset or KB</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Download file</span></div>
       </div>
       <div class="tool-grid">
         <div>
           <div class="dropzone" id="photo-dropzone" tabindex="0" role="button" aria-label="Upload photo or signature image">
             <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp,image/bmp" />
-            <div class="dropzone-title">Click to choose a photo or drop it here</div>
-            <div class="dropzone-sub">Supports JPG, PNG, and WebP &mdash; processed locally on your device</div>
+            <div class="dropzone-title">Drop or select photo / signature</div>
+            <div class="dropzone-sub">JPG, PNG, WebP &bull; Local only</div>
           </div>
 
           <div class="controls-stack">
@@ -129,16 +129,16 @@
 
             <label class="checkbox-line">
               <input type="checkbox" id="lock-aspect" />
-              <span>Keep original photo proportions when editing Width or Height</span>
+              <span>Keep aspect ratio</span>
             </label>
 
             <div class="field-row-3">
               <div class="field">
-                <label for="min-kb-input">Min Size (KB)</label>
+                <label for="min-kb-input">Min KB</label>
                 <input type="number" id="min-kb-input" min="0" max="5000" value="20" />
               </div>
               <div class="field">
-                <label for="max-kb-input">Max Size (KB)</label>
+                <label for="max-kb-input">Max KB</label>
                 <input type="number" id="max-kb-input" min="2" max="10000" value="50" />
               </div>
               <div class="field">
@@ -152,23 +152,23 @@
             </div>
 
             <div class="field">
-              <label for="fit-mode">Framing / Fit Mode</label>
+              <label for="fit-mode">Fit Mode</label>
               <select id="fit-mode">
-                <option value="cover">Crop to Fill (Best for Passport Photos)</option>
-                <option value="contain">Fit Inside on White Canvas (Best for Signatures &amp; Documents)</option>
-                <option value="stretch">Stretch to Exact Dimensions</option>
+                <option value="cover">Crop to Fill (Passport)</option>
+                <option value="contain">Fit on White (Signatures)</option>
+                <option value="stretch">Stretch to Size</option>
               </select>
             </div>
 
             <label class="checkbox-line">
               <input type="checkbox" id="auto-scale" checked />
-              <span>Auto-adjust dimensions only if locked size cannot meet KB limit</span>
+              <span>Auto-scale size only if needed to fit Max KB</span>
             </label>
 
             <div class="sub-panel">
               <label class="checkbox-line">
                 <input type="checkbox" id="strip-toggle" />
-                <span>Add Name &amp; Photo Date Strip at Bottom (Optional for Exam Forms)</span>
+                <span>Add Name &amp; Date Strip</span>
               </label>
               <div id="strip-fields" class="field-row" hidden>
                 <div class="field">
@@ -194,7 +194,7 @@
           <div class="preview-stage">
             <img id="preview-img" alt="Resized output preview" hidden />
             <div id="preview-placeholder" class="preview-placeholder">
-              Upload a photo or signature to see the live resized preview and exact KB output here.
+              Live preview &amp; KB size appear here
             </div>
           </div>
 
@@ -218,150 +218,63 @@
       </div>
     </section>
 
-    <article class="editorial-section">
-      <h2>How to Prepare Photos and Signatures Without Portal Rejections</h2>
-      <p>Online application portals for competitive exams, university admissions, scholarships, and government jobs enforce two separate checks at upload time: <strong>exact pixel or aspect-ratio dimensions</strong> and a <strong>strict file-size window</strong> (commonly 20 KB&ndash;50 KB for passport photos and 10 KB&ndash;20 KB for signatures). Sending a raw smartphone photo (often 3 MB to 8 MB at 4000 &times; 3000 pixels) fails immediately, while overly aggressive online compressors frequently blur faces or crop edges unevenly.</p>
-
-      <h3>Step-by-Step Workflow</h3>
-      <ol>
-        <li><strong>Select the closest preset</strong> (or switch to <em>Custom Size &amp; Target KB</em> and enter the exact numbers listed in your official notification).</li>
-        <li><strong>Choose the right framing mode:</strong> keep <em>Crop to Fill</em> for headshots so your photo fills the frame without white borders, and use <em>Fit Inside on White Canvas</em> for handwritten signatures so none of your ink strokes get clipped.</li>
-        <li><strong>Use the Name &amp; Date strip only if required:</strong> some portals ask for your full name and the date the photograph was taken printed cleanly on a white strip at the bottom.</li>
-        <li><strong>Verify both pixel size and KB output</strong> in the right-hand summary card before clicking <strong>Download Image</strong>.</li>
-      </ol>
-
-      <h3>Converting Centimeters or Inches to Pixels</h3>
-      <p>Many instructions specify physical print dimensions such as <strong>3.5 cm &times; 4.5 cm</strong> instead of pixels, along with a target resolution like <strong>200 DPI</strong> or <strong>300 DPI</strong> (dots per inch). You can convert any print requirement directly using this formula:</p>
-      <div class="formula-box">
-        Pixels = (Centimeters &divide; 2.54) &times; DPI<br />
-        Example (3.5 cm &times; 4.5 cm at 200 DPI): (3.5 &divide; 2.54) &times; 200 &approx; 275 px &times; 354 px
+    <section class="editorial-section compact-panel">
+      <h2>Quick Notes &amp; FAQ</h2>
+      <ul class="quick-tips">
+        <li><strong>Passport photo:</strong> 200&times;230 px &bull; 20&ndash;50 KB JPG.</li>
+        <li><strong>Signature:</strong> Fit on White &bull; 10&ndash;20 KB JPG.</li>
+        <li><strong>Strict 50,000 B cap:</strong> Set Max KB to 47 KB.</li>
+      </ul>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Are photos uploaded to any server?</summary>
+          <p>No. Processing runs inside your browser with zero uploads.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is my PNG still over 50 KB?</summary>
+          <p>PNG is lossless and heavy for photos. Pick JPG / JPEG instead.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Need multiple scans in one PDF?</summary>
+          <p>Use <a href="/image-to-pdf">Images to PDF</a> or <a href="/compress-pdf">Compress PDF</a>.</p>
+        </details>
       </div>
-
-      <h3>Common Application Size Reference Table</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Upload Type</th>
-              <th>Typical Dimensions</th>
-              <th>Typical KB Range</th>
-              <th>Recommended Mode &amp; Format</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Standard Passport Photo</td>
-              <td>200 &times; 230 px or 275 &times; 354 px</td>
-              <td>20 KB &ndash; 50 KB</td>
-              <td>Crop to Fill &bull; JPG</td>
-            </tr>
-            <tr>
-              <td>Handwritten Signature</td>
-              <td>140 &times; 60 px to 300 &times; 100 px</td>
-              <td>10 KB &ndash; 20 KB</td>
-              <td>Fit Inside (White) &bull; JPG</td>
-            </tr>
-            <tr>
-              <td>Left Thumb Impression</td>
-              <td>240 &times; 240 px (approx.)</td>
-              <td>20 KB &ndash; 50 KB</td>
-              <td>Fit Inside (White) &bull; JPG</td>
-            </tr>
-            <tr>
-              <td>ID Card / Marksheet Scan</td>
-              <td>1240 &times; 1754 px (A4 @ 150 DPI)</td>
-              <td>50 KB &ndash; 200 KB</td>
-              <td>Fit Inside &bull; JPG or <a href="/image-to-pdf">PDF</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Why Binary Quality Search Beats Simple Compression</h3>
-      <p>A photo compressed blindly at 30% quality might drop to 11 KB&mdash;smaller than a portal&rsquo;s 20 KB minimum&mdash;causing an unexpected rejection even though the file is tiny. FormPrep Tools tests quality levels via binary search to pick the <strong>highest visual clarity</strong> that stays safely under your Max KB limit while remaining above your Min KB threshold whenever possible. For deeper troubleshooting, read our <a href="/guide-photo-kb-rules">Complete Portal Upload Rules Guide</a> or <a href="/guide-exam-portal-upload-errors">Portal Upload Error Fixes</a>.</p>
-
-      <h3>Troubleshooting Common Photo &amp; Signature Errors</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Portal Error Message</th>
-              <th>What Actually Caused It</th>
-              <th>Exact Setting to Fix It</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>&ldquo;Image dimensions do not match&rdquo;</td>
-              <td>Original phone aspect ratio differs from portal box (for example, 4:3 vs 200 &times; 230)</td>
-              <td>Enter exact Width &times; Height with <em>Keep proportions</em> unchecked and choose <strong>Crop to Fill</strong></td>
-            </tr>
-            <tr>
-              <td>&ldquo;File size below minimum KB&rdquo;</td>
-              <td>Clean white-paper signature compressed below 10 KB</td>
-              <td>Switch to <em>Wide Signature (300 &times; 100 px)</em> or increase Width/Height slightly</td>
-            </tr>
-            <tr>
-              <td>&ldquo;File exceeds 50 KB&rdquo; at 49.6 KB</td>
-              <td>Portal checks decimal KB (50,000 bytes) instead of Windows KiB (51,200 bytes)</td>
-              <td>Set <strong>Max Size (KB)</strong> to <strong>47</strong> so byte size stays below 50,000 bytes</td>
-            </tr>
-            <tr>
-              <td>&ldquo;Invalid file format / corrupted&rdquo;</td>
-              <td>File saved as WebP or renamed <code>.png</code> to <code>.jpg</code> manually</td>
-              <td>Select <strong>JPG / JPEG</strong> in Format so the browser writes a true JPEG file</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
-
-    <section class="editorial-section">
-      <h2>More Free Browser PDF Tools</h2>
-      <p>Need to combine, split, rotate, watermark, or shrink PDF files alongside your photo and signature? Open our <a href="/pdf-tools">All PDF Tools Hub</a> or jump straight to a tool:</p>
-      <div class="card-grid">
-        <article class="info-card">
-          <h3><a href="/merge-pdf">Merge PDF</a></h3>
-          <p>Combine multiple certificates or PDF packets in order with optional page ranges.</p>
-        </article>
-        <article class="info-card">
-          <h3><a href="/split-pdf">Split &amp; Rotate PDF</a></h3>
-          <p>Extract specific pages, fix sideways scans, or split each page into a ZIP.</p>
-        </article>
-        <article class="info-card">
-          <h3><a href="/compress-pdf">Compress PDF to KB</a></h3>
-          <p>Shrink large scanned PDFs under 200 KB&ndash;500 KB portal limits.</p>
-        </article>
-        <article class="info-card">
-          <h3><a href="/watermark-pdf">Watermark &amp; Numbering</a></h3>
-          <p>Stamp purpose labels and page numbers cleanly onto any PDF.</p>
-        </article>
-        <article class="info-card">
-          <h3><a href="/photo-sheet">4&times;6 &amp; A4 Photo Print Sheet</a></h3>
-          <p>Tile 6 to 30 passport photos onto a 300 DPI print sheet with cutting borders.</p>
-        </article>
+      <div class="guide-pills">
+        <span>Guides:</span>
+        <a class="guide-pill" href="/guide-photo-kb-rules">Photo &amp; KB Rules</a>
+        <a class="guide-pill" href="/guide-signature-10kb-20kb">10&ndash;20 KB Signature</a>
+        <a class="guide-pill" href="/guide-exam-portal-upload-errors">Fix Upload Errors</a>
+        <a class="guide-pill" href="/guides">All 10 Guides</a>
       </div>
     </section>
 
-    <section class="editorial-section">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>Are my photos or signatures uploaded to any server?</summary>
-          <p>No. Every resize, crop, and compression step runs directly in your browser using HTML5 Canvas. Closing the tab clears your file from memory completely.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Why did my PNG output stay larger than 50 KB?</summary>
-          <p>PNG uses lossless compression, so photographs stay much larger than JPGs at the same pixel dimensions. Unless a portal specifically demands PNG, switch the Format dropdown to <strong>JPG / JPEG</strong>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What if a portal says 50 KB means 50,000 bytes instead of 51,200 bytes?</summary>
-          <p>Windows displays 1 KB as 1,024 bytes, whereas a few web validators check <code>file.size &lt;= 50000</code>. If your upload sits at 49.5 KB and gets flagged, set <strong>Max Size (KB)</strong> to <strong>47</strong> for extra margin.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How do I combine multiple document scans into one PDF under 200 KB?</summary>
-          <p>Use our <a href="/image-to-pdf">Images to Target-KB PDF Converter</a> to merge multiple JPG or PNG pages into a single A4 PDF tuned to stay under your target file size.</p>
-        </details>
+    <section class="editorial-section compact-panel">
+      <h2>More Browser Tools</h2>
+      <div class="card-grid">
+        <article class="info-card">
+          <h3><a href="/image-to-pdf">Images to PDF</a></h3>
+          <p>Combine JPG/PNG scans under target KB.</p>
+        </article>
+        <article class="info-card">
+          <h3><a href="/compress-pdf">Compress PDF</a></h3>
+          <p>Shrink large PDFs under portal KB caps.</p>
+        </article>
+        <article class="info-card">
+          <h3><a href="/merge-pdf">Merge PDF</a></h3>
+          <p>Join multiple PDFs in custom order.</p>
+        </article>
+        <article class="info-card">
+          <h3><a href="/split-pdf">Split &amp; Rotate PDF</a></h3>
+          <p>Extract ranges, rotate 90&deg;, export ZIP.</p>
+        </article>
+        <article class="info-card">
+          <h3><a href="/watermark-pdf">Watermark PDF</a></h3>
+          <p>Add KYC labels and page numbers.</p>
+        </article>
+        <article class="info-card">
+          <h3><a href="/photo-sheet">4&times;6 &amp; A4 Photo Sheet</a></h3>
+          <p>Tile passport photos for 300 DPI print.</p>
+        </article>
       </div>
     </section>
   </main>

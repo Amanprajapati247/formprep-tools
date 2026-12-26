@@ -754,6 +754,69 @@ th {
   margin-top: 14px;
 }
 
+/* Compact Tool Tips & Guide Pills */
+.compact-panel {
+  padding: 20px 24px;
+  margin-bottom: 22px;
+}
+
+.compact-panel h2 {
+  font-size: 1.08rem;
+  margin: 0 0 10px;
+}
+
+.quick-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.quick-tips li {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 0.87rem;
+  color: var(--text-prose);
+}
+
+.quick-tips strong {
+  color: var(--text);
+}
+
+.guide-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.guide-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+
+.guide-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+  text-decoration: none;
+}
+
 details.faq-item {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);

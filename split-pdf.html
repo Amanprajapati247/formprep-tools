@@ -63,28 +63,28 @@
 
   <main class="container">
     <section class="hero">
-      <span class="hero-badge">Extract &bull; Reorder &bull; Rotate &bull; Split to ZIP</span>
-      <h1>Split, Reorder &amp; Rotate PDF Pages</h1>
-      <p>Remove unwanted pages, fix sideways scans, extract exact page ranges, or burst a multi-page PDF into separate single-page PDFs.</p>
+      <span class="hero-badge">Extract &bull; Reorder &bull; Rotate &bull; ZIP</span>
+      <h1>Split, Reorder &amp; Rotate PDF</h1>
+      <p>Keep selected pages, fix sideways scans, or split to ZIP.</p>
     </section>
 
     <section class="tool-card" aria-label="Split and Organize PDF Tool">
       <div class="step-flow" aria-label="3 quick steps">
-        <div class="step-pill"><span class="step-num">1</span><span>Load any unencrypted PDF</span></div>
-        <div class="step-pill"><span class="step-num">2</span><span>Keep, reorder, or rotate</span></div>
-        <div class="step-pill"><span class="step-num">3</span><span>Export 1 PDF or ZIP</span></div>
+        <div class="step-pill"><span class="step-num">1</span><span>Drop PDF</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Range, reorder, rotate</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Save PDF or ZIP</span></div>
       </div>
       <div class="dropzone" id="split-dropzone" tabindex="0" role="button" aria-label="Select PDF to split or organize">
         <input type="file" id="split-input" accept="application/pdf,.pdf" />
-        <div class="dropzone-title">Click to choose a PDF file or drop it here</div>
-        <div class="dropzone-sub">Runs 100% locally &mdash; inspect, rotate, reorder, or extract pages</div>
+        <div class="dropzone-title">Drop or select PDF file</div>
+        <div class="dropzone-sub">Extract, reorder, or rotate &bull; Local only</div>
       </div>
 
       <div class="controls-stack">
         <div class="field">
           <label>Quick Range Shortcuts</label>
           <div class="preset-chips" data-chip-group>
-            <button type="button" class="chip-btn" data-chip-set='{"#split-range":"1"}' data-chip-click="#split-apply-range">First Page Only (1)</button>
+            <button type="button" class="chip-btn" data-chip-set='{"#split-range":"1"}' data-chip-click="#split-apply-range">Page 1</button>
             <button type="button" class="chip-btn" data-chip-set='{"#split-range":"1-2"}' data-chip-click="#split-apply-range">Pages 1&ndash;2</button>
             <button type="button" class="chip-btn" data-chip-set='{"#split-range":"1-3"}' data-chip-click="#split-apply-range">Pages 1&ndash;3</button>
             <button type="button" class="chip-btn" data-chip-set='{"#split-range":""}' data-chip-click="#split-reset-pages">All Pages</button>
@@ -92,8 +92,8 @@
         </div>
         <div class="field-row" style="align-items: end;">
           <div class="field">
-            <label for="split-range">Quick Page Range Selection (Optional)</label>
-            <input type="text" id="split-range" placeholder="e.g. 1-3, 5 (leave blank for all)" />
+            <label for="split-range">Page Range (Optional)</label>
+            <input type="text" id="split-range" placeholder="e.g. 1-3, 5" />
           </div>
           <div class="btn-row">
             <button type="button" id="split-apply-range" class="btn btn-outline" disabled>Apply Range</button>
@@ -128,69 +128,23 @@
       </div>
     </section>
 
-    <article class="editorial-section">
-      <h2>Organizing Multi-Page PDFs Without Desktop Software</h2>
-      <p>Often you download a 12-page form packet or combined transcript PDF when an online portal only wants pages 2 and 3&mdash;or one scanned page landed upside down. This tool lets you adjust individual pages directly in your browser without installing paid desktop software or uploading confidential files:</p>
-      <ul>
-        <li><strong>Extract specific ranges:</strong> Type <code>2-4</code> or <code>1, 4, 3</code> to keep only selected pages in your exact order.</li>
-        <li><strong>Fix sideways pages:</strong> Click <strong>Rotate +90&deg;</strong> on any individual page card without rotating the rest of the file.</li>
-        <li><strong>Burst into separate files:</strong> Use <strong>Split Each Page (.zip)</strong> when a portal requires separate uploads for Semester 1, Semester 2, and Semester 3 certificates.</li>
+    <section class="editorial-section compact-panel">
+      <h2>Quick Notes &amp; FAQ</h2>
+      <ul class="quick-tips">
+        <li><strong>Ranges:</strong> Supports <code>2-4</code>, <code>1, 3</code>, or reverse <code>4-1</code>.</li>
+        <li><strong>Rotate:</strong> Click +90&deg; on any page without blur.</li>
+        <li><strong>Separate files:</strong> Use Split Each Page (.zip).</li>
       </ul>
-
-      <h3>Common Use Cases &amp; Range Syntax Examples</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Goal</th>
-              <th>Example Input</th>
-              <th>What You Get</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Drop cover instruction page</td>
-              <td><code>2-6</code></td>
-              <td>New PDF starting from original Page 2 through Page 6</td>
-            </tr>
-            <tr>
-              <td>Extract non-consecutive pages</td>
-              <td><code>1, 3, 5</code></td>
-              <td>3-page PDF containing only pages 1, 3, and 5</td>
-            </tr>
-            <tr>
-              <td>Reverse page order</td>
-              <td><code>4-1</code></td>
-              <td>Pages 4, 3, 2, 1 in reversed sequence</td>
-            </tr>
-            <tr>
-              <td>Separate every certificate</td>
-              <td>Leave blank + click <strong>Split Each Page (.zip)</strong></td>
-              <td>One downloadable ZIP containing numbered single-page PDFs</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Why Deleting Unused Pages Shrinks File Size Too</h3>
-      <p>When you export an edited PDF, FormPrep Tools performs object-graph cloning: fonts, images, and content streams belonging exclusively to removed pages are left behind automatically. If your remaining pages still exceed an upload portal&rsquo;s KB limit, run the exported file through <a href="/compress-pdf">Compress PDF to Target KB</a>.</p>
-    </article>
-
-    <section class="editorial-section">
-      <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Does rotating a page affect text clarity?</summary>
-          <p>No. Rotation updates the PDF page dictionary&rsquo;s <code>/Rotate</code> angle metadata directly, keeping text and images untouched.</p>
+          <summary>Does rotating affect text quality?</summary>
+          <p>No. Only the page rotation angle changes; text stays sharp.</p>
         </details>
-        <details class="faq-item">
-          <summary>What happens to removed pages?</summary>
-          <p>Excluded pages and any unreferenced objects attached only to them are stripped from the exported PDF automatically, often making the file smaller as well.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I reorder pages visually without typing ranges?</summary>
-          <p>Yes. Every page appears as an individual card with left/right arrows (<strong>&larr;</strong> and <strong>&rarr;</strong>), a <strong>Rotate +90&deg;</strong> toggle, and a <strong>Remove / Keep</strong> button.</p>
-        </details>
+      </div>
+      <div class="guide-pills">
+        <span>Next:</span>
+        <a class="guide-pill" href="/merge-pdf">Merge PDF</a>
+        <a class="guide-pill" href="/compress-pdf">Compress PDF</a>
       </div>
     </section>
   </main>

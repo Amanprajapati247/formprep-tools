@@ -63,47 +63,44 @@
 
   <main class="container">
     <section class="hero">
-      <span class="hero-badge">100% Client-Side &bull; Preserves Original Quality</span>
+      <span class="hero-badge">100% Client-Side &bull; Original Quality</span>
       <h1>Merge PDF Files</h1>
-      <p>Combine certificates, marksheets, resumes, and supporting documents into one clean PDF in your chosen order.</p>
+      <p>Combine multiple PDFs in order — zero uploads.</p>
     </section>
 
     <section class="tool-card" aria-label="Merge PDF Tool">
       <div class="step-flow" aria-label="3 quick steps">
-        <div class="step-pill"><span class="step-num">1</span><span>Drop 2 or more PDFs</span></div>
-        <div class="step-pill"><span class="step-num">2</span><span>Reorder &amp; filter pages</span></div>
-        <div class="step-pill"><span class="step-num">3</span><span>Merge &amp; download</span></div>
+        <div class="step-pill"><span class="step-num">1</span><span>Drop 2+ PDFs</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Reorder / page range</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Merge &amp; save</span></div>
       </div>
       <div class="tool-grid">
         <div>
           <div class="dropzone" id="merge-dropzone" tabindex="0" role="button" aria-label="Select PDF files to merge">
             <input type="file" id="merge-input" accept="application/pdf,.pdf" multiple />
-            <div class="dropzone-title">Select or drop PDF files to merge</div>
-            <div class="dropzone-sub">Add 2 or more PDFs &mdash; reorder files or pick page ranges below</div>
+            <div class="dropzone-title">Drop or select PDF files</div>
+            <div class="dropzone-sub">Add 2+ PDFs &bull; Local only</div>
           </div>
 
           <ul id="merge-queue" class="file-queue" aria-label="Queued PDF files"></ul>
 
           <div class="btn-row" style="margin-top: 16px;">
             <button type="button" id="merge-build-btn" class="btn btn-primary" disabled>Merge PDFs</button>
-            <button type="button" id="merge-download-btn" class="btn btn-success" disabled>Download Merged PDF</button>
-            <button type="button" id="merge-clear-btn" class="btn btn-outline" disabled>Clear List</button>
+            <button type="button" id="merge-download-btn" class="btn btn-success" disabled>Download PDF</button>
+            <button type="button" id="merge-clear-btn" class="btn btn-outline" disabled>Clear</button>
           </div>
         </div>
 
         <aside class="preview-panel" aria-live="polite">
-          <h2 style="margin: 0; font-size: 1.08rem;">Merge Summary</h2>
-          <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
-            Text, fonts, vector graphics, and scanned images are copied cleanly without re-encoding loss.
-          </p>
+          <h2 style="margin: 0; font-size: 1.04rem;">Merge Summary</h2>
 
           <div class="stats-box">
             <div class="stat-line">
-              <span class="stat-label">PDF files queued</span>
+              <span class="stat-label">Files queued</span>
               <span class="stat-value" id="merge-stat-files">0</span>
             </div>
             <div class="stat-line">
-              <span class="stat-label">Total source pages</span>
+              <span class="stat-label">Total pages</span>
               <span class="stat-value" id="merge-stat-pages">0</span>
             </div>
             <div class="stat-line">
@@ -113,77 +110,32 @@
           </div>
 
           <div id="merge-status" class="status-banner status-ok" hidden></div>
-
-          <div class="sub-panel">
-            <strong style="font-size: 0.9rem;">Need a smaller file afterward?</strong>
-            <span style="font-size: 0.86rem; color: var(--text-muted);">
-              Run the merged document through <a href="/compress-pdf">Compress PDF to Target KB</a> if your upload portal enforces a strict byte cap.
-            </span>
-          </div>
         </aside>
       </div>
     </section>
 
-    <article class="editorial-section">
-      <h2>How to Combine Multiple PDFs Cleanly for Online Applications</h2>
-      <p>Job applications, scholarship portals, university admissions, and visa checklists often provide only a single upload slot for &ldquo;Educational Certificates&rdquo; or &ldquo;Supporting Documents.&rdquo; Using our browser-side merger lets you combine separate files&mdash;such as your cover letter, resume, degree certificate, and recommendation letters&mdash;into one ordered document without uploading confidential records to third-party servers.</p>
-
-      <h3>What Happens Behind the Scenes When You Merge</h3>
-      <p>Instead of converting your pages into flat screenshots, FormPrep Tools parses the internal PDF cross-reference tables (including classic PDF 1.4 <code>xref</code> tables and PDF 1.5+ compressed <code>/ObjStm</code> object streams) directly in JavaScript. Each selected page&rsquo;s original fonts, vector drawings, links, and embedded scans are cloned into a clean unified document structure while automatically dropping unreferenced objects from skipped pages.</p>
-
-      <h3>Best Order for Common Application Packets</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Submission Type</th>
-              <th>Recommended Page Order</th>
-              <th>Post-Merge Tip</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Job / Internship Application</td>
-              <td>Cover Letter &rarr; Resume &rarr; Portfolio / Transcripts</td>
-              <td>Keep total size under 1&ndash;2 MB via <a href="/compress-pdf">Compress PDF</a></td>
-            </tr>
-            <tr>
-              <td>Scholarship / University Form</td>
-              <td>Highest Degree &rarr; Marksheets &rarr; Identity Proof</td>
-              <td>Use <a href="/watermark-pdf">Page Numbers</a> so reviewers see all pages</td>
-            </tr>
-            <tr>
-              <td>Banking / Rental KYC Packet</td>
-              <td>Application Form &rarr; ID Proof &rarr; Address Proof</td>
-              <td>Add a light purpose label via <a href="/watermark-pdf">Watermark PDF</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Tips for Clean Merged PDFs</h3>
-      <ul>
-        <li><strong>Include only the pages you need:</strong> Use the optional page range input next to any file (e.g., <code>1-2</code>) to skip blank or instruction pages before merging.</li>
-        <li><strong>Check page orientation:</strong> If one scanned certificate came out sideways, open <a href="/split-pdf">Split, Reorder &amp; Rotate PDF</a> first or after merging to fix rotation by 90&deg;.</li>
-        <li><strong>Verify password protection:</strong> Encrypted or password-locked bank statements must be unlocked before any browser-only tool can read their pages.</li>
+    <section class="editorial-section compact-panel">
+      <h2>Quick Notes &amp; FAQ</h2>
+      <ul class="quick-tips">
+        <li><strong>Page ranges:</strong> Enter e.g. <code>1-2</code> per file to skip extras.</li>
+        <li><strong>Original clarity:</strong> Keeps vector fonts &amp; links intact.</li>
+        <li><strong>Over KB limit?</strong> Run output through <a href="/compress-pdf">Compress PDF</a>.</li>
       </ul>
-    </article>
-
-    <section class="editorial-section">
-      <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary>Does merging reduce text or scan sharpness?</summary>
-          <p>No. Merging copies the original page objects, vector fonts, and embedded images directly into the combined PDF without re-rasterizing them.</p>
+          <p>No. Original pages and scans copy without re-encoding loss.</p>
         </details>
         <details class="faq-item">
-          <summary>Can I change the file order before downloading?</summary>
-          <p>Yes. Use the <strong>Up</strong> and <strong>Down</strong> buttons beside each file, then click <strong>Merge PDFs</strong>.</p>
+          <summary>Are encrypted PDFs supported?</summary>
+          <p>No. Remove password protection before merging in the browser.</p>
         </details>
-        <details class="faq-item">
-          <summary>Can I merge both scanned PDFs and Word-exported PDFs together?</summary>
-          <p>Yes. Mixed documents (for example, a Word-exported cover letter combined with scanned smartphone certificates) merge cleanly while preserving each page&rsquo;s native formatting.</p>
-        </details>
+      </div>
+      <div class="guide-pills">
+        <span>Next:</span>
+        <a class="guide-pill" href="/compress-pdf">Compress PDF</a>
+        <a class="guide-pill" href="/split-pdf">Split &amp; Rotate</a>
+        <a class="guide-pill" href="/watermark-pdf">Add Page Numbers</a>
       </div>
     </section>
   </main>

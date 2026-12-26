@@ -56,28 +56,28 @@
   <main class="container">
     <section class="hero">
       <span class="hero-badge">Native Resolution &bull; ZIP Download</span>
-      <h1>PDF to JPG Image Extractor</h1>
-      <p>Pull embedded photos and scanned document pages out of any image-based PDF as individual JPG or PNG files inside your browser.</p>
+      <h1>PDF to JPG Extractor</h1>
+      <p>Pull embedded photos and scans from PDFs as JPG or PNG.</p>
     </section>
 
     <section class="tool-card" aria-label="PDF to JPG Tool">
       <div class="step-flow" aria-label="3 quick steps">
-        <div class="step-pill"><span class="step-num">1</span><span>Drop scanned or image PDF</span></div>
-        <div class="step-pill"><span class="step-num">2</span><span>Choose JPG or PNG format</span></div>
-        <div class="step-pill"><span class="step-num">3</span><span>Download files or ZIP</span></div>
+        <div class="step-pill"><span class="step-num">1</span><span>Drop image PDF</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Pick JPG or PNG</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Download or ZIP</span></div>
       </div>
       <div class="dropzone" id="p2j-dropzone" tabindex="0" role="button" aria-label="Select PDF to extract images">
         <input type="file" id="p2j-input" accept="application/pdf,.pdf" />
-        <div class="dropzone-title">Click to choose a PDF file or drop it here</div>
-        <div class="dropzone-sub">Extracts embedded JPEG and bitmap scans locally with zero server uploads</div>
+        <div class="dropzone-title">Drop or select PDF file</div>
+        <div class="dropzone-sub">Extracts embedded scans locally</div>
       </div>
 
       <div class="controls-stack">
         <div class="field-row" style="align-items: end;">
           <div class="field">
-            <label for="p2j-format">Output Image Format</label>
+            <label for="p2j-format">Output Format</label>
             <select id="p2j-format">
-              <option value="image/jpeg">JPG / JPEG (Fast &amp; Compact)</option>
+              <option value="image/jpeg">JPG / JPEG</option>
               <option value="image/png">PNG (Lossless)</option>
             </select>
           </div>
@@ -104,31 +104,16 @@
       </div>
     </section>
 
-    <article class="editorial-section">
-      <h2>When to Extract Images From a PDF</h2>
-      <p>Sometimes you only have a scanned certificate, degree marksheet, or passport photo saved inside a PDF file, while an application form specifically requires a <code>.jpg</code> upload under 50 KB or 100 KB. Extracting the original embedded image preserves its sharpest resolution&mdash;and you can then resize it cleanly to exact dimensions using our <a href="/">Photo &amp; Signature Resizer</a>.</p>
-
-      <h3>What Types of PDFs Extract Cleanly?</h3>
-      <ul>
-        <li><strong>Scanned PDFs &amp; mobile scanner exports:</strong> Works directly because each scanned page is stored inside the PDF as an embedded JPEG or bitmap XObject stream.</li>
-        <li><strong>Certificates with embedded photos:</strong> Extracts embedded candidate photos, seals, or scanned pages at their original pixel dimensions without browser screenshot blur.</li>
-        <li><strong>Pure-text digital PDFs:</strong> If a PDF was exported directly from a word processor without embedded photos or scanned pages, there are no raster image streams inside to extract; in that case, open the PDF in your browser and print or capture the required page.</li>
+    <section class="editorial-section compact-panel">
+      <h2>Quick Notes &amp; FAQ</h2>
+      <ul class="quick-tips">
+        <li><strong>Best for:</strong> Scanned certificates and embedded photos.</li>
+        <li><strong>JPG vs PNG:</strong> JPG for portal uploads; PNG for lossless saves.</li>
       </ul>
-
-      <h3>Choosing JPG vs. PNG Output</h3>
-      <p>Choose <strong>JPG / JPEG</strong> when uploading scans, photos, or signatures to web portals that limit file size in KB, or pick <strong>PNG (Lossless)</strong> when archiving crisp graphics or editing diagrams further without additional compression artifacts.</p>
-    </article>
-
-    <section class="editorial-section">
-      <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Which PDFs work best with PDF to JPG Extractor?</summary>
-          <p>Scanned PDFs, photo PDFs, and image-based certificates work directly because each embedded JPEG or RGB/Gray image stream is extracted at native pixel resolution.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I resize an extracted image to 20&ndash;50 KB afterward?</summary>
-          <p>Yes. Download the extracted JPG and drop it directly into our <a href="/">Exact KB Photo &amp; Signature Resizer</a> to dial in exact pixel width, height, and KB limits.</p>
+          <summary>Can I resize extracted images to 20&ndash;50 KB?</summary>
+          <p>Yes. Drop the downloaded JPG into our <a href="/">Photo &amp; Signature Resizer</a>.</p>
         </details>
       </div>
     </section>

@@ -71,23 +71,23 @@
 
   <main class="container">
     <section class="hero">
-      <span class="hero-badge">Zero Server Upload &bull; Target KB Budget</span>
-      <h1>Images to Target-KB PDF Converter</h1>
-      <p>Combine certificates, marksheets, or ID card photos into one clean PDF guaranteed to aim under strict portal size limits like 200 KB, 300 KB, or 1 MB.</p>
+      <span class="hero-badge">100% Browser-Only &bull; Target KB</span>
+      <h1>Images to Target-KB PDF</h1>
+      <p>Combine JPG/PNG scans into one A4 PDF under your KB limit.</p>
     </section>
 
     <section class="tool-card" aria-label="Images to PDF Tool">
       <div class="step-flow" aria-label="3 quick steps">
-        <div class="step-pill"><span class="step-num">1</span><span>Select 1 or more photos</span></div>
-        <div class="step-pill"><span class="step-num">2</span><span>Reorder &amp; pick Max KB</span></div>
-        <div class="step-pill"><span class="step-num">3</span><span>Build &amp; download PDF</span></div>
+        <div class="step-pill"><span class="step-num">1</span><span>Add images</span></div>
+        <div class="step-pill"><span class="step-num">2</span><span>Set Max KB</span></div>
+        <div class="step-pill"><span class="step-num">3</span><span>Create PDF</span></div>
       </div>
       <div class="tool-grid">
         <div>
           <div class="dropzone" id="pdf-dropzone" tabindex="0" role="button" aria-label="Select multiple images for PDF">
             <input type="file" id="pdf-input" accept="image/jpeg,image/png,image/webp,image/bmp" multiple />
-            <div class="dropzone-title">Add document images (1 or more)</div>
-            <div class="dropzone-sub">Select multiple JPG/PNG/WebP pages &mdash; reorder anytime below</div>
+            <div class="dropzone-title">Add document images</div>
+            <div class="dropzone-sub">JPG, PNG, WebP &bull; Local only</div>
           </div>
 
           <ul id="pdf-queue" class="file-queue" aria-label="Selected pages"></ul>
@@ -100,7 +100,7 @@
                 <button type="button" class="chip-btn" data-chip-set='{"#pdf-max-kb":"200"}'>200 KB</button>
                 <button type="button" class="chip-btn is-active" data-chip-set='{"#pdf-max-kb":"250"}'>250 KB</button>
                 <button type="button" class="chip-btn" data-chip-set='{"#pdf-max-kb":"500"}'>500 KB</button>
-                <button type="button" class="chip-btn" data-chip-set='{"#pdf-max-kb":"1000"}'>1 MB (1000 KB)</button>
+                <button type="button" class="chip-btn" data-chip-set='{"#pdf-max-kb":"1000"}'>1 MB</button>
               </div>
             </div>
 
@@ -112,17 +112,17 @@
               <div class="field">
                 <label for="pdf-page-mode">Page Layout</label>
                 <select id="pdf-page-mode">
-                  <option value="a4-auto">A4 Auto-Orient (Recommended)</option>
-                  <option value="a4-portrait">A4 Portrait Only</option>
-                  <option value="fit-image">Exact Image Aspect (No Margins)</option>
+                  <option value="a4-auto">A4 Auto-Orient</option>
+                  <option value="a4-portrait">A4 Portrait</option>
+                  <option value="fit-image">Exact Image Fit</option>
                 </select>
               </div>
               <div class="field">
-                <label for="pdf-resolution">Max Scan Clarity</label>
+                <label for="pdf-resolution">Scan Clarity</label>
                 <select id="pdf-resolution">
-                  <option value="1650">Balanced (Up to 1650 px)</option>
-                  <option value="2200">High Text Sharpness (2200 px)</option>
-                  <option value="1240">Compact Fast (1240 px)</option>
+                  <option value="1650">Balanced (1650 px)</option>
+                  <option value="2200">Sharp (2200 px)</option>
+                  <option value="1240">Compact (1240 px)</option>
                 </select>
               </div>
             </div>
@@ -130,16 +130,13 @@
             <div class="btn-row">
               <button type="button" id="pdf-build-btn" class="btn btn-primary" disabled>Create Compact PDF</button>
               <button type="button" id="pdf-download-btn" class="btn btn-success" disabled>Download PDF</button>
-              <button type="button" id="pdf-clear-btn" class="btn btn-outline" disabled>Clear Pages</button>
+              <button type="button" id="pdf-clear-btn" class="btn btn-outline" disabled>Clear</button>
             </div>
           </div>
         </div>
 
         <aside class="preview-panel" aria-live="polite">
-          <h2 style="margin: 0; font-size: 1.08rem;">PDF Summary</h2>
-          <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
-            Each page stays readable while keeping the combined PDF strictly within your target size budget.
-          </p>
+          <h2 style="margin: 0; font-size: 1.04rem;">PDF Summary</h2>
 
           <div class="stats-box">
             <div class="stat-line">
@@ -147,74 +144,42 @@
               <span class="stat-value" id="pdf-stat-pages">0</span>
             </div>
             <div class="stat-line">
-              <span class="stat-label">Total raw image size</span>
+              <span class="stat-label">Total raw size</span>
               <span class="stat-value" id="pdf-stat-input">&mdash;</span>
             </div>
             <div class="stat-line">
-              <span class="stat-label">Generated PDF size</span>
+              <span class="stat-label">Generated PDF</span>
               <span class="stat-value" id="pdf-stat-output">&mdash;</span>
             </div>
           </div>
 
           <div id="pdf-status" class="status-banner status-ok" hidden></div>
-
-          <div class="sub-panel">
-            <strong style="font-size: 0.92rem;">Quick Size Reference</strong>
-            <span style="font-size: 0.86rem; color: var(--text-muted);">
-              1 MB = 1,024 KB &bull; 500 KB works well for 2&ndash;4 legible pages &bull; 200 KB works best for 1&ndash;2 clean pages.
-            </span>
-          </div>
         </aside>
       </div>
     </section>
 
-    <article class="editorial-section">
-      <h2>How to Make a Multi-Page Document PDF Stay Readable Under Strict KB Limits</h2>
-      <p>Many scholarship, visa, banking, and employment portals ask you to upload multiple supporting records&mdash;for example, front and back photos of an ID card or three pages of academic transcripts&mdash;inside a <strong>single PDF under 200 KB to 500 KB</strong>. If you take smartphone photos directly and convert them with a basic app, the resulting PDF often exceeds 5 MB.</p>
-
-      <h3>Budgeting KB Per Page</h3>
-      <p>The clarity of a scanned PDF depends directly on how many kilobytes each page gets. A simple formula helps you pick realistic settings before uploading:</p>
-      <div class="formula-box">
-        Per-Page Budget &approx; (Target PDF KB &minus; 2 KB structure overhead) &divide; Number of Pages
-      </div>
-      <ul>
-        <li><strong>80&ndash;150 KB per page:</strong> Ideal for dense certificates, transcripts, and small-print forms.</li>
-        <li><strong>40&ndash;75 KB per page:</strong> Cleanly readable for well-lit, cropped ID cards and single-page letters.</li>
-        <li><strong>Below 30 KB per page:</strong> Possible for emergency uploads, though fine text becomes soft&mdash;crop away table/desk background before adding images!</li>
+    <section class="editorial-section compact-panel">
+      <h2>Quick Notes &amp; FAQ</h2>
+      <ul class="quick-tips">
+        <li><strong>ID cards (1&ndash;2 pages):</strong> Use 150&ndash;200 KB.</li>
+        <li><strong>Marksheets (3&ndash;5 pages):</strong> Use 300&ndash;500 KB.</li>
+        <li><strong>Best clarity:</strong> Crop background margins first.</li>
       </ul>
-
-      <h3>Tips for Crisp Scans Before Converting</h3>
-      <ol>
-        <li><strong>Shoot in even daylight:</strong> Shadows across paper add noisy gradients that waste kilobytes during JPEG compression.</li>
-        <li><strong>Crop tightly around the document:</strong> Removing wooden tables or bedsheets around your certificate lets every pixel carry actual text instead of wasted background.</li>
-        <li><strong>Use A4 Auto-Orient:</strong> Landscape ID cards automatically sit nicely across landscape A4 pages, while tall marksheets stay in portrait orientation.</li>
-      </ol>
-
-      <h3>Choosing Between A4 Auto-Orient, A4 Portrait, and Exact Image Aspect</h3>
-      <ul>
-        <li><strong>A4 Auto-Orient (Recommended):</strong> Best for general document submissions, certificates, and mixed portrait/landscape packets. Wide photos rotate onto landscape A4 pages so text fills the page naturally.</li>
-        <li><strong>A4 Portrait Only:</strong> Use when an organization requires every page of a submitted packet to maintain identical vertical orientation.</li>
-        <li><strong>Exact Image Aspect (No Margins):</strong> Wraps each photo directly to its own edge with zero white margin, useful for compact digital receipts or full-bleed scans.</li>
-      </ul>
-
-      <p>For a detailed walkthrough on handling multi-page uploads and portal errors, see our <a href="/guide-pdf-compression">PDF Size Reduction &amp; Document Prep Guide</a> or <a href="/guide-id-card-single-pdf">Combine Front &amp; Back ID Card Guide</a>.</p>
-    </article>
-
-    <section class="editorial-section">
-      <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Does this tool keep my ID cards and certificates private?</summary>
-          <p>Yes. The PDF binary is assembled directly in JavaScript inside your browser tab. No document image is transmitted over the internet.</p>
+          <summary>Is my PDF private?</summary>
+          <p>Yes. Everything runs in your browser memory with zero uploads.</p>
         </details>
         <details class="faq-item">
-          <summary>Why is 1 MB equal to 1024 KB here?</summary>
-          <p>Most upload portals and Windows file managers measure KB in binary kibibytes (1,024 bytes). If a portal enforces 500,000 bytes (500 decimal KB), type <strong>480</strong> into Max PDF Size (KB) to pass both checks safely.</p>
+          <summary>How is 1 MB calculated?</summary>
+          <p>1 MB = 1,024 KB. For strict 500,000-byte limits, set Max Size to 480 KB.</p>
         </details>
-        <details class="faq-item">
-          <summary>Can I change the page order before downloading?</summary>
-          <p>Yes. Use the <strong>Up</strong> and <strong>Down</strong> buttons next to each queued image before clicking <strong>Create Compact PDF</strong>.</p>
-        </details>
+      </div>
+      <div class="guide-pills">
+        <span>Guides:</span>
+        <a class="guide-pill" href="/guide-pdf-compression">PDF Compression Guide</a>
+        <a class="guide-pill" href="/guide-id-card-single-pdf">ID Card PDF Guide</a>
+        <a class="guide-pill" href="/guides">All Guides</a>
       </div>
     </section>
   </main>
